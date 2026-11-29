@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Activación y descarga | SIGNED365</title>
+    <link rel="icon" href="assets/logos/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/v11.css">
+    <link rel="stylesheet" href="css/v12.css">
+</head>
+<body data-page="fase-2">
+    <!-- Navegación principal -->
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <aside id="sidebar">
+        <a href="index.html">
+            <img class="brand" src="assets/logos/logo-blanco.png" alt="SIGNED365">
+            </a>
+        <p class="side-label">INSTRUCTIVO DIGITAL</p>
+        <nav aria-label="Principal">
+            <a class="nav-link" href="index.html"><i class="bi bi-house" aria-hidden="true"></i> <span>Inicio</span></a>
+            <p class="nav-caption">PROCESO DE FIRMA</p>
+            <div class="phase-group">
+                <a class="nav-link" href="fase-1.html"><i class="bi bi-clipboard-check" aria-hidden="true"></i> <span>Fase 1 · Solicitud de firma</span></a>
+            </div>
+            <div class="phase-group">
+                <button type="button" class="nav-link active" aria-expanded="true" aria-controls="active-substeps" aria-current="page"><i class="bi bi-download" aria-hidden="true"></i> <span>Fase 2 · Activación y descarga</span><i class="bi bi-chevron-down phase-chevron" aria-hidden="true"></i></button>
+                <div class="substeps" id="active-substeps" aria-label="Pasos de la fase">
+                    <a href="#paso-1" data-side-step="0">1. Correo de activación</a>
+                    <a href="#paso-2" data-side-step="1">2. Iniciar la descarga</a>
+                    <a href="#paso-3" data-side-step="2">3. Contrato</a>
+                    <a href="#paso-4" data-side-step="3">4. Autenticación</a>
+                    <a href="#paso-5" data-side-step="4">5. Contraseña y certificado</a>
+                </div>
+            </div>
+            <div class="phase-group">
+                <a class="nav-link" href="fase-3.html"><i class="bi bi-gear" aria-hidden="true"></i> <span>Fase 3 · Configuración SIGNED365</span></a>
+            </div>
+            <p class="nav-caption">COMPLEMENTOS</p>
+            <a class="nav-link" href="autorizacion-sri.html"><i class="bi bi-file-earmark-check" aria-hidden="true"></i> <span>Autorización SRI</span></a>
+            <a class="nav-link" href="ayuda.html"><i class="bi bi-question-circle" aria-hidden="true"></i> <span>Centro de ayuda</span></a>
+        </nav>
+        <a class="support" href="https://form.jotform.com/signed365/soporte" target="_blank" rel="noopener">Crear ticket ↗</a>
+    </aside>
+    <!-- Área de lectura y controles -->
+    <div class="workspace">
+        <header class="topbar">
+            <div class="header-brand">
+                <button id="menu" type="button" aria-expanded="true" aria-controls="sidebar" aria-label="Mostrar u ocultar menú" title="Menú" class="tool-button"><i class="bi bi-list" aria-hidden="true"></i></button>
+                <a href="index.html"><img id="top-logo" src="assets/logos/logo-color.png" alt="SIGNED365"></a>
+            </div>
+            <div class="header-tools" role="group" aria-label="Preferencias de visualización">
+                <button id="font-down" class="tool-button" title="Disminuir texto" aria-label="Disminuir tamaño de texto">A−</button>
+                <button id="font-reset" class="tool-button" title="Restablecer texto" aria-label="Restablecer tamaño de texto">A</button>
+                <button id="font-up" class="tool-button" title="Aumentar texto" aria-label="Aumentar tamaño de texto">A+</button>
+                <button id="theme" class="tool-button" aria-label="Cambiar tema" title="Cambiar tema"><i class="bi bi-moon-stars" aria-hidden="true"></i></button>
+            </div>
+        </header>
+        <main id="main" class="container-fluid">
+            <span class="eyebrow">FASE 2 DE 3</span>
+            <h1>Activación y descarga</h1>
+            <div class="toolbar">
+            <button id="mode" class="btn btn-outline-primary">Modo lectura</button>
+            <button class="btn btn-outline-secondary" id="print"><i class="bi bi-printer" aria-hidden="true"></i> Imprimir</button>
+            </div>
+            <p id="status" aria-live="polite">
+            </p>
+            <progress id="progress" max="5" value="1">
+            </progress>
+            <nav id="steps" aria-label="Pasos">
+            <a href="#paso-1" data-step="0">1. Correo de activación</a>
+            <a href="#paso-2" data-step="1">2. Iniciar la descarga</a>
+            <a href="#paso-3" data-step="2">3. Contrato</a>
+            <a href="#paso-4" data-step="3">4. Autenticación</a>
+            <a href="#paso-5" data-step="4">5. Contraseña y certificado</a>
+            </nav>
+            <div id="articles">
+            <article class="step" id="paso-1">
+            <small>PASO 01 / 05</small>
+            <h2 tabindex="-1">Correo de activación</h2>
+            <!-- Recurso visual e indicaciones del paso -->
+            <div class="step-layout">
+                <div class="step-media">
+                <img class="illustration" src="assets/images/mail.svg" alt="Ilustración orientativa: Correo de activación">
+                </div>
+                <div class="step-copy">
+                <p>Busca el mensaje enviado por UANATACA para activar tu certificado.</p>
+                </div>
+            </div>
+            <label class="check">
+            <input type="checkbox" data-check="1"> Marcar como revisado</label>
+            </article>
+            <article class="step" id="paso-2">
+            <small>PASO 02 / 05</small>
+            <h2 tabindex="-1">Iniciar la descarga</h2>
+            <!-- Recurso visual e indicaciones del paso -->
+            <div class="step-layout">
+                <div class="step-media">
+                <img class="illustration" src="assets/images/download.svg" alt="Ilustración orientativa: Iniciar la descarga">
+                </div>
+                <div class="step-copy">
+                <p>Abre el botón de activación del mensaje desde tu computador personal. Mantén abierta la ventana hasta finalizar.</p>
+                </div>
+            </div>
+            <label class="check">
+            <input type="checkbox" data-check="2"> Marcar como revisado</label>
+            </article>
+            <article class="step" id="paso-3">
+            <small>PASO 03 / 05</small>
+            <h2 tabindex="-1">Contrato</h2>
+            <!-- Recurso visual e indicaciones del paso -->
+            <div class="step-layout">
+                <div class="step-media">
+                <img class="illustration" src="assets/images/form.svg" alt="Ilustración orientativa: Contrato">
+                </div>
+                <div class="step-copy">
+                <p>Lee las condiciones y marca la casilla de aceptación.</p>
+                </div>
+            </div>
+            <label class="check">
+            <input type="checkbox" data-check="3"> Marcar como revisado</label>
+            </article>
+            <article class="step" id="paso-4">
+            <small>PASO 04 / 05</small>
+            <h2 tabindex="-1">Autenticación</h2>
+            <!-- Recurso visual e indicaciones del paso -->
+            <div class="step-layout">
+                <div class="step-media">
+                <img class="illustration" src="assets/images/phone.svg" alt="Ilustración orientativa: Autenticación">
+                </div>
+                <div class="step-copy">
+                <p>Introduce el código SMS que UANATACA envía al celular registrado. Si no llega, utiliza la opción de reenvío.</p>
+                </div>
+            </div>
+            <label class="check">
+            <input type="checkbox" data-check="4"> Marcar como revisado</label>
+            </article>
+            <article class="step" id="paso-5">
+            <small>PASO 05 / 05</small>
+            <h2 tabindex="-1">Contraseña y certificado</h2>
+            <!-- Recurso visual e indicaciones del paso -->
+            <div class="step-layout">
+                <div class="step-media">
+                <img class="illustration" src="assets/images/download.svg" alt="Ilustración orientativa: Contraseña y certificado">
+                </div>
+                <div class="step-copy">
+                <p>Genera la contraseña y conserva el archivo .p12 en un lugar seguro. La contraseña del certificado no puede recuperarse ni cambiarse.</p>
+                </div>
+            </div>
+            <label class="check">
+            <input type="checkbox" data-check="5"> Marcar como revisado</label>
+            </article>
+            </div>
+            <div class="toolbar" id="pager">
+            <button id="prev" class="btn btn-outline-primary">← Anterior</button>
+            <button id="next" class="btn btn-primary">Siguiente →</button>
+            </div>
+            <div id="phase-finish" hidden class="phase-finish"><a class="btn btn-primary" href="fase-3.html">Continuar a fase 3 <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+        </main>
+        <footer>SIGNED365 · Más que una firma <span>Instructivo digital V1.2</span>
+            </footer>
+    </div>
+    <script src="js/theme.js" defer>
+            </script>
+    <script src="js/navigation.js" defer>
+            </script>
+    <script src="js/instructivo.js" defer>
+            </script>
+    <a class="floating-help" href="ayuda.html" aria-label="Centro de ayuda" title="Centro de ayuda"><i class="bi bi-question-circle" aria-hidden="true"></i></a>
+    <script src="js/accessibility.js" defer></script>
+    <button type="button" id="back-top" class="floating-top" aria-label="Volver al inicio" title="Volver al inicio" hidden><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+    <script src="js/back-top.js" defer></script>
+    <script src="js/video.js" defer></script>
+</body>
+</html>

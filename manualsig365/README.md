@@ -1,0 +1,8 @@
+# INSTRUCTIVO DIGITAL V1.2
+
+Subir la carpeta a un servidor de pruebas antes de reemplazar manualsig365. Abrir index.html. Bootstrap 5.3.3 y fuentes se cargan por CDN; requieren conexión. No requiere base de datos. Los datos guardados localmente son tema, último paso y marcas de revisión.
+
+Contenido adaptado de las cuatro páginas originales de https://signed365.com/manualsig365/ y soporte oficial Jotform. Las ilustraciones SVG son esquemáticas originales, no capturas de la aplicación. Falta incorporar capturas originales y verificar la configuración detallada de fase 3 y reproducción del video SRI. La fase 3 remite temporalmente al original: conservar una copia del original antes de publicar (actualizar ese enlace para evitar autorreferencia). No se ha probado en navegador ni publicado. Revisar también el enlace de solicitud y su atribución comercial antes de producción. V1.1 incorpora menú plegable, iconos, jerarquía de fases, ayuda flotante y ajuste de texto. Buscador pendiente.
+
+## V1.2
+Distribución 60/40 en fases 1–3, una columna en móvil; ayuda conserva su composición. El video existente está en autorización SRI, no en ayuda. Se carga directamente sin botón previo ni enlace externo adicional. Para cambiarlo, editar `data-video-source` en autorizacion-sri.html: admite URL YouTube, `assets/videos/archivo.mp4`, `/video.mp4` o código iframe (escapar comillas y caracteres HTML en el atributo). No se fuerza autoplay. Probar por HTTP/HTTPS: YouTube puede mostrar error 153 en file:// o si el servidor elimina Referer; el reproductor establece strict-origin-when-cross-origin. La disponibilidad del video depende del proveedor. Menú de fase activa plegable y botón flotante de retorno al inicio.

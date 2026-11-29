@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solicitud de firma | SIGNED365</title>
+    <link rel="icon" href="assets/logos/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/v11.css">
+    <link rel="stylesheet" href="css/v12.css">
+</head>
+<body data-page="fase-1">
+    <!-- Navegación principal -->
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <aside id="sidebar">
+        <a href="index.html">
+            <img class="brand" src="assets/logos/logo-blanco.png" alt="SIGNED365">
+            </a>
+        <p class="side-label">INSTRUCTIVO DIGITAL</p>
+        <nav aria-label="Principal">
+            <a class="nav-link" href="index.html"><i class="bi bi-house" aria-hidden="true"></i> <span>Inicio</span></a>
+            <p class="nav-caption">PROCESO DE FIRMA</p>
+            <div class="phase-group">
+                <button type="button" class="nav-link active" aria-expanded="true" aria-controls="active-substeps" aria-current="page"><i class="bi bi-clipboard-check" aria-hidden="true"></i> <span>Fase 1 · Solicitud de firma</span><i class="bi bi-chevron-down phase-chevron" aria-hidden="true"></i></button>
+                <div class="substeps" id="active-substeps" aria-label="Pasos de la fase">
+                    <a href="#paso-1" data-side-step="0">1. Identificación</a>
+                    <a href="#paso-2" data-side-step="1">2. Datos y pago</a>
+                    <a href="#paso-3" data-side-step="2">3. Condiciones</a>
+                    <a href="#paso-4" data-side-step="3">4. Validación por SMS</a>
+                    <a href="#paso-5" data-side-step="4">5. Validación por correo</a>
+                    <a href="#paso-6" data-side-step="5">6. Dirección</a>
+                    <a href="#paso-7" data-side-step="6">7. Preparación biométrica</a>
+                    <a href="#paso-8" data-side-step="7">8. Frontal de la cédula</a>
+                    <a href="#paso-9" data-side-step="8">9. Reverso de la cédula</a>
+                    <a href="#paso-10" data-side-step="9">10. Validación del rostro</a>
+                    <a href="#paso-11" data-side-step="10">11. Reproceso</a>
+                </div>
+            </div>
+            <div class="phase-group">
+                <a class="nav-link" href="fase-2.html"><i class="bi bi-download" aria-hidden="true"></i> <span>Fase 2 · Activación y descarga</span></a>
+            </div>
+            <div class="phase-group">
+                <a class="nav-link" href="fase-3.html"><i class="bi bi-gear" aria-hidden="true"></i> <span>Fase 3 · Configuración SIGNED365</span></a>
+            </div>
+            <p class="nav-caption">COMPLEMENTOS</p>
+            <a class="nav-link" href="autorizacion-sri.html"><i class="bi bi-file-earmark-check" aria-hidden="true"></i> <span>Autorización SRI</span></a>
+            <a class="nav-link" href="ayuda.html"><i class="bi bi-question-circle" aria-hidden="true"></i> <span>Centro de ayuda</span></a>
+        </nav>
+        <a class="support" href="https://form.jotform.com/signed365/soporte" target="_blank" rel="noopener">Crear ticket ↗</a>
+    </aside>
+    <!-- Área de lectura y controles -->
+    <div class="workspace">
+        <header class="topbar">
+            <div class="header-brand">
+                <button id="menu" type="button" aria-expanded="true" aria-controls="sidebar" aria-label="Mostrar u ocultar menú" title="Menú" class="tool-button"><i class="bi bi-list" aria-hidden="true"></i></button>
+                <a href="index.html"><img id="top-logo" src="assets/logos/logo-color.png" alt="SIGNED365"></a>
+            </div>
+            <div class="header-tools" role="group" aria-label="Preferencias de visualización">
+                <button id="font-down" class="tool-button" title="Disminuir texto" aria-label="Disminuir tamaño de texto">A−</button>
+                <button id="font-reset" class="tool-button" title="Restablecer texto" aria-label="Restablecer tamaño de texto">A</button>
+                <button id="font-up" class="tool-button" title="Aumentar texto" aria-label="Aumentar tamaño de texto">A+</button>
+                <button id="theme" class="tool-button" aria-label="Cambiar tema" title="Cambiar tema"><i class="bi bi-moon-stars" aria-hidden="true"></i></button>
+            </div>
+        </header>
+        <main id="main" class="container-fluid">
+            <span class="eyebrow">FASE 1 DE 3</span>
+            <h1>Solicitud de firma</h1>
+            <div class="toolbar">
+            <button id="mode" class="btn btn-outline-primary">Modo lectura</button>
+            <button class="btn btn-outline-secondary" id="print"><i class="bi bi-printer" aria-hidden="true"></i> Imprimir</button>
+            </div>
+            <p id="status" aria-live="polite">
+            </p>
+            <progress id="progress" max="11" value="1">
+            </progress>
+            <nav id="steps" aria-label="Pasos">
+            <a href="#paso-1" data-step="0">1. Identificación</a>
+            <a href="#paso-2" data-step="1">2. Datos y pago</a>
+            <a href="#paso-3" data-step="2">3. Condiciones</a>
+            <a href="#paso-4" data-step="3">4. Validación por SMS</a>
+            <a href="#paso-5" data-step="4">5. Validación por correo</a>
+            <a href="#paso-6" data-step="5">6. Dirección</a>
+            <a href="#paso-7" data-step="6">7. Preparación biométrica</a>
+            <a href="#paso-8" data-step="7">8. Frontal de la cédula</a>
+            <a href="#paso-9" data-step="8">9. Reverso de la cédula</a>
+            <a href="#paso-10" data-step="9">10. Validación del rostro</a>
+            <a href="#paso-11" data-step="10">11. Reproceso</a>
+            </nav>
+            <div id="articles">
+            <article class="step" id="paso-1">
+            <small>PASO 01 / 11</small>
+            <h2 tabindex="-1">Identificación</h2>
+            <!-- Recurso visual e indicaciones del paso -->
+            <div class="step-layout">
+                <div class="step-media">
+                <img class="illustration" src="assets/recursosfases/fase1/01_solicitud.png" alt="Ilustración orientativa: Identificación">
+                </div>
+                <div class="step-copy">
+                <img class="illustration" src="assets/images/id.svg" alt="Ilustración orientativa: Preparación biométrica">
+                <br>
+                <h5 style="color: rgb(0, 189, 189);">Instrucciones:</h5><br>
+                    <p>Abre el formulario. Escribe tu cédula y, cuando se solicite, el código dactilar del reverso.</p>
+                <a class="btn btn-primary" href="https://heypilas.signed365.com/control_solicitud/control_solicitud.php?Xrt15ghteid8ahrgds75h856=87b2bcff82a0b077fa96794bc0983329" target="_blank" rel="noopener noreferrer">Abrir formulario ↗</a>
+                </div>
+            </div>
+            <label class="check">
+            <input type="checkbox" data-check="1"> Marcar como revisado</label>
+            </article>
+            <article class="step" id="paso-2">
+            <small>PASO 02 / 11</small>
+            <h2 tabindex="-1">Datos y pago</h2>
+            <!-- Recurso visual e indicaciones del paso -->
+            <div class="step-layout">
+                <div class="step-media">
+                <img class="illustration" src="assets/recursosfases/fase1/02_solicitud.png" alt="Ilustración orientativa: Datos y pago">
+                </div>
+                <div class="step-copy">
+                <img class="illustration" src="assets/images/form.svg" alt="Ilustración orientativa: Preparación biométrica">
+                <br>
+                <p>
+                <h5 style="color: rgb(0, 189, 189);">Llena los datos y elije tu forma de pago:</h5><br>
+                    * Tipo de persona (Persona Natural y Representante Legal).<br>
+                    * Tipo de Firma (Firma y Firma + Facturación).<br>
+                    * Vigencia de la firma (1 año o 2 años).<br>
+                    <br>
+                </p>
+                TARJETA365 se obtiene mediante un asesor o CDF.
+                </div>
+            </div>
+            <label class="check">
+            <input type="checkbox" data-check="2"> Marcar como revisado</label>
+            </article>
+            <article class="step" id="paso-3">
+            <small>PASO 03 / 11</small>
+            <h2 tabindex="-1">Condiciones</h2>
+            <!-- Recurso visual e indicaciones del paso -->
+            <div class="step-layout">
+                <div class="step-media">
+                <img class="illustration" src="assets/recursosfases/fase1/03_solicitud.png" alt="Ilustración orientativa: Condiciones">
+                </div>
+                <div class="step-copy">
+                <img class="illustration" src="assets/images/form.svg" alt="Ilustración orientativa: Preparación biométrica">
+                <br>
+                <h5 style="color: rgb(0, 189, 189);">Instrucciones:</h5><br>
+                <p>
+                    Lee y acepta los términos.<br>
+                    Introduce el control numérico de verificación.<br>
+                </p>
+                </div>
+            </div>
+            <label class="check">
+            <input type="checkbox" data-check="3"> Marcar como revisado</label>
+            </article>
+            <article class="step" id="paso-4">
+            <small>PASO 04 / 11</small>
+            <h2 tabindex="-1">Validación por SMS</h2>
+            <!-- Recurso visual e indicaciones del paso -->
+            <div class="step-layout">
+                <div class="step-media">
+                <img class="illustration" src="assets/recursosfases/fase1/04_solicitud.jpg" alt="Ilustración orientativa: Validación por SMS">
+                </div>
+                <div class="step-copy">
+                <img class="illustration" src="assets/images/phone.svg" alt="Ilustración orientativa: Preparación biométrica">
+                <br>
+                <h5 style="color: rgb(0, 189, 189);">Instrucciones:</h5><br>
+                <p>
+                    Usa un celular que reciba mensajes de texto.<br>
+                    Identifica el código SMS de autentificación y colócalo en el formulario, si en caso no te llega el código solicita el reenvio.<br>
+                </p>
+                <a class="btn btn-primary" href="https://form.jotform.com/signed365/soporte" target="_blank" rel="noopener noreferrer">Solicitar reenvío ↗</a>
+                </div>
+            </div>
+            <label class="check">
+            <input type="checkbox" data-check="4"> Marcar como revisado</label>
+            </article>
+            <article class="step" id="paso-5">
+            <small>PASO 05 / 11</small>
+            <h2 tabindex="-1">Validación por correo</h2>
+            <!-- Recurso visual e indicaciones del paso -->
+            <div class="step-layout">
+                <div class="step-media">
+                <img class="illustration" src="assets/recursosfases/fase1/05_solicitud.jpg" alt="Ilustración orientativa: Validación por correo">
+                </div>
+                <div class="step-copy">
+                <img class="illustration" src="assets/images/mail.svg" alt="Ilustración orientativa: Preparación biométrica">
+                <br>
+                <h5 style="color: rgb(0, 189, 189);">Instrucciones:</h5><br>
+                <p>
+                    Identifica el Código de Autentificación en tu correo he ingresa en el formulario de la solicitud.<br>
+                    Si no lo encuentras revísalo en spam, correo no deseado y bandejas de promociones.<br>
+                </p>
+                </div>
+            </div>
+            <label class="check">
+            <input type="checkbox" data-check="5"> Marcar como revisado</label>
+            </article>
+            <article class="step" id="paso-6">
+            <small>PASO 06 / 11</small>
+            <h2 tabindex="-1">Dirección</h2>
+            <!-- Recurso visual e indicaciones del paso -->
+            <div class="step-layout">
+                <div class="step-media">
+                <img class="illustration" src="assets/recursosfases/fase1/06_solicitud.jpg" alt="Ilustración orientativa: Dirección">
+                </div>
+                <div class="step-copy">
+                <img class="illustration" src="assets/images/form.svg" alt="Ilustración orientativa: Preparación biométrica">
+                <br>
+                <h5 style="color: rgb(0, 189, 189);">Instrucciones:</h5><br>
+                <p>
+                    Completa la dirección registrada en el SRI.<br>
+                    Incluyelo en el formulario.<br>
+                </p>
+                </div>
+            </div>
+            <label class="check">
+            <input type="checkbox" data-check="6"> Marcar como revisado</label>
+            </article>
+            <article class="step" id="paso-7">
+            <small>PASO 07 / 11</small>
+            <h2 tabindex="-1">Preparación biométrica</h2>
+            <!-- Recurso visual e indicaciones del paso -->
+            <div class="step-layout">
+                <div class="step-media">
+                <img class="illustration" src="assets/recursosfases/fase1/07_1-solicitud.jpg" alt="Ilustración orientativa: Preparación biométrica">
+                </div>
+                <div class="step-copy">
+                <img class="illustration" src="assets/images/face.svg" alt="Ilustración orientativa: Preparación biométrica">
+                <br>
+                <h5 style="color: rgb(0, 189, 189);">Prepárate para tu prueba de vida:</h5><br>
+                <p>
+                    Busca buena iluminación, prepara tu cédula y retira gafas, mascarillas y otros accesorios que oculten el rostro.<br>
+                </p>
+                </div>
+            </div>
+            <label class="check">
+            <input type="checkbox" data-check="7"> Marcar como revisado</label>
+            </article>
+            <article class="step" id="paso-8">
+            <small>PASO 08 / 11</small>
+            <h2 tabindex="-1">Frontal de la cédula</h2>
+            <!-- Recurso visual e indicaciones del paso -->
+            <div class="step-layout">
+                <div class="step-media">
+                <img class="illustration" src="assets/recursosfases/fase1/07_2-solicitud.gif" alt="Ilustración orientativa: Preparación biométrica">
+                </div>
+                <div class="step-copy">
+                <img class="illustration" src="assets/images/id.svg" alt="Ilustración orientativa: Preparación biométrica">
+                <br>
+                <h5 style="color: rgb(0, 189, 189);">FOTO #1: EL FRONTAL DE TU CÉDULA:</h5><br>
+                <p>
+                    Coloca el documento dentro del marco de captura.<br>
+                    Comprueba que se vea completo y nítido; envía o repite la fotografía.<br>
+                </p>
+                </div>
+            </div>
+            <label class="check">
+            <input type="checkbox" data-check="8"> Marcar como revisado</label>
+            </article>
+            <article class="step" id="paso-9">
+            <small>PASO 09 / 11</small>
+            <h2 tabindex="-1">Reverso de la cédula</h2>
+            <!-- Recurso visual e indicaciones del paso -->
+            <div class="step-layout">
+                <div class="step-media">
+                <img class="illustration" src="assets/recursosfases/fase1/07_3-solicitud.gif" alt="Ilustración orientativa: Preparación biométrica">
+                </div>
+                <div class="step-copy">
+                <img class="illustration" src="assets/images/id.svg" alt="Ilustración orientativa: Preparación biométrica">
+                <br>
+                <h5 style="color: rgb(0, 189, 189);">FOTO #2: EL REVERSO DE TU CÉDULA:</h5><br>
+                <p>
+                    Voltea el documento y repite la captura.<br>
+                    Verifica su legibilidad antes de enviarla.<br>
+                </p>
+                </div>
+            </div>
+            <label class="check">
+            <input type="checkbox" data-check="9"> Marcar como revisado</label>
+            </article>
+            <article class="step" id="paso-10">
+            <small>PASO 10 / 11</small>
+            <h2 tabindex="-1">Validación del rostro</h2>
+            <!-- Recurso visual e indicaciones del paso -->
+            <div class="step-layout">
+                <div class="step-media">
+                <img class="illustration" src="assets/recursosfases/fase1/07_4-solicitud.gif" alt="Ilustración orientativa: Preparación biométrica">
+                </div>
+                <div class="step-copy">
+                <img class="illustration" src="assets/images/face.svg" alt="Ilustración orientativa: Preparación biométrica">
+                <br>
+                <h5 style="color: rgb(0, 189, 189);">FOTO #3: EL ROSTRO CERCA Y LEJOS:</h5><br>
+                <p>
+                    Mira hacia la cámara con el rostro descubierto.<br>
+                    Sigue las indicaciones de acercamiento y alejamiento.<br>
+                </p>
+                </div>
+            </div>
+            <label class="check">
+            <input type="checkbox" data-check="10"> Marcar como revisado</label>
+            </article>
+            <article class="step" id="paso-11">
+            <small>PASO 11 / 11</small>
+            <h2 tabindex="-1">Reproceso</h2>
+            <!-- Recurso visual e indicaciones del paso -->
+            <div class="step-layout">
+                <div class="step-media">
+                <img class="illustration" src="assets/recursosfases/fase1/08_solicitud.jpg" alt="Ilustración orientativa: Preparación biométrica">
+                </div>
+                <div class="step-copy">
+                <img class="illustration" src="assets/images/mail.svg" alt="Ilustración orientativa: Preparación biométrica">
+                <br>
+                <h5 style="color: rgb(0, 189, 189);">En caso de tener reproceso:</h5><br>
+                <p>
+                    Si recibes un correo de reproceso, identifica el motivo y utiliza el enlace de corrección de esa notificación.<br>
+                </p>
+                <a class="btn btn-primary" href="https://heypilas.signed365.com/control_solicitud/control_solicitud.php?Xrt15ghteid8ahrgds75h856=87b2bcff82a0b077fa96794bc0983329" target="_blank" rel="noopener noreferrer">Revisar reproceso ↗</a>
+                </div>
+            </div>
+            <label class="check">
+            <input type="checkbox" data-check="11"> Marcar como revisado</label>
+            </article>
+            </div>
+            <div class="toolbar" id="pager">
+            <button id="prev" class="btn btn-outline-primary">← Anterior</button>
+            <button id="next" class="btn btn-primary">Siguiente →</button>
+            </div>
+            <div id="phase-finish" hidden class="phase-finish"><a class="btn btn-primary" href="fase-2.html">Continuar a fase 2 <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+        </main>
+        <footer>SIGNED365 · Más que una firma <span>Instructivo digital V1.2</span>
+            </footer>
+    </div>
+    <script src="js/theme.js" defer>
+            </script>
+    <script src="js/navigation.js" defer>
+            </script>
+    <script src="js/instructivo.js" defer>
+            </script>
+    <a class="floating-help" href="ayuda.html" aria-label="Centro de ayuda" title="Centro de ayuda"><i class="bi bi-question-circle" aria-hidden="true"></i></a>
+    <script src="js/accessibility.js" defer></script>
+    <button type="button" id="back-top" class="floating-top" aria-label="Volver al inicio" title="Volver al inicio" hidden><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+    <script src="js/back-top.js" defer></script>
+    <script src="js/video.js" defer></script>
+</body>
+</html>

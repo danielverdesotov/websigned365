@@ -1,0 +1,61 @@
+/* V1.1: proporciones, navegación jerárquica y controles accesibles. */
+:root { --sidebar-width: 252px; }
+body { line-height: 1.55; }
+#sidebar { width: var(--sidebar-width); padding: 20px 14px; overflow-y: auto; scrollbar-width: thin; }
+#sidebar .brand { width: 185px; max-width: 100%; display: block; margin: 0 auto; }
+.side-label { margin: 20px 8px 12px; }
+.nav-caption { font-size: .68rem; letter-spacing: .09em; margin: 18px 8px 7px; color: #d5eaf7; }
+#sidebar .nav-link { display: flex; align-items: center; gap: 10px; padding: 9px 10px; margin: 3px 0; font-size: .88rem; }
+#sidebar .nav-link i { font-size: 1.12rem; flex-shrink: 0; }
+.substeps { margin: 5px 0 9px 18px; border-left: 1px solid #ffffff55; padding-left: 8px; }
+.substeps a { display: block; color: #e0f0fa; text-decoration: none; padding: 6px 8px; font-size: .79rem; border-radius: 5px; }
+.substeps a[aria-current], .substeps a:hover { background: #ffffff26; color: white; }
+.support { margin: 20px 10px; font-size: .85rem; }
+.workspace { margin-left: var(--sidebar-width); min-height: 100vh; display: flex; flex-direction: column; }
+.topbar { padding: 9px 24px; min-height: 64px; position: sticky; top: 0; z-index: 12; }
+.header-brand, .header-tools { display: flex; align-items: center; gap: 7px; }
+#top-logo { width: 125px; display: block; }
+#menu { display: inline-flex; }
+.tool-button { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; padding: 4px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font-weight: 600; }
+.tool-button:hover { color: var(--accent); border-color: var(--accent); }
+.tool-button i { font-size: 1.15rem; }
+main { max-width: 1160px; padding: 24px 3% !important; min-height: 0; flex: 1; }
+h1 { font-size: clamp(1.55rem, 2.7vw, 2.25rem); margin: 5px 0 12px; }
+h2 { font-size: 1.18rem; }
+.hero, .step, .phase-card { border-radius: 14px; padding: 20px; }
+.hero { padding: 24px 28px; }
+.hero h1 br { display: none; }
+.section-heading { margin: 24px 0 12px; }
+.phase-card img { width: 64px; }
+.phase-card p { font-size: .9rem; }
+.toolbar { margin: 12px 0; }
+#status { font-size: .85rem; margin-bottom: 5px; }
+progress { display: block; height: 8px; border: 0; border-radius: 8px; overflow: hidden; }
+#steps { margin: 12px 0; gap: 5px; }
+#steps a { padding: 4px 9px; font-size: .78rem; }
+.illustration { width: min(100%, 220px); margin: 12px auto; }
+.check { margin-top: 14px; padding-top: 12px; }
+footer { padding: 12px 3%; }
+.floating-help { position: fixed; right: 18px; bottom: 18px; width: 48px; height: 48px; display: grid; place-items: center; background: #0074B9; color: white; border-radius: 50%; box-shadow: 0 4px 15px #0003; z-index: 15; font-size: 1.5rem; }
+.floating-help:hover { color: white; background: #004470; }
+.phase-finish { text-align: right; margin: 12px 0; }
+@media (min-width: 851px) {
+    body.menu-collapsed #sidebar { visibility: hidden; transform: translateX(-100%); }
+    body.menu-collapsed .workspace { margin-left: 0; }
+}
+@media (max-width: 850px) {
+    .workspace { margin-left: 0; }
+    #sidebar { top: 64px; width: min(300px, 90vw); z-index: 14; }
+    .topbar { padding: 8px 12px; }
+    main { padding: 18px 4% 65px !important; }
+    .hero { padding: 20px; }
+}
+@media (max-width: 400px) {
+    #top-logo { width: 82px; }
+    .header-tools, .header-brand { gap: 3px; }
+    .tool-button { min-width: 30px; padding: 3px; }
+}
+@media print {
+    .floating-help, .phase-finish { display: none !important; }
+    .workspace { margin: 0 !important; }
+}

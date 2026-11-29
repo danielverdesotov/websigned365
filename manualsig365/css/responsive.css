@@ -1,0 +1,23 @@
+/* Adaptación móvil e impresión */
+@media (max-width: 850px) {
+    #sidebar { transform: translateX(-100%); visibility: hidden; }
+    #sidebar.open { transform: none; visibility: visible; }
+    .workspace { margin-left: 0; }
+    #menu { display: inline-block; }
+    #top-logo { width: 110px; }
+    .topbar { position: sticky; top: 0; z-index: 12; gap: 8px; }
+    #sidebar { top: 74px; }
+    main { padding: 24px 4% !important; }
+    .step { padding: 22px; }
+    footer span { float: none; display: block; }
+}
+@media print {
+    #sidebar, .topbar, .toolbar, #steps, progress, .check, footer, #status { display: none !important; }
+    .workspace { margin: 0; }
+    .step[hidden] { display: block !important; }
+    .step { break-inside: avoid; color: black; background: white; }
+    body { background: white; color: black; }
+}
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

@@ -1,0 +1,65 @@
+/* V1.2: composición de pasos, multimedia y navegación. */
+.step-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: 24px;
+    margin: 16px 0;
+}
+.step-media { min-width: 0; }
+.step-media .illustration {
+    width: 100%;
+    max-width: 480px;
+    max-height: 420px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+.step-copy { min-width: 0; overflow-wrap: anywhere; }
+.step-copy p:last-child { margin-bottom: 0; }
+.step-copy .btn { margin: 4px 4px 4px 0; white-space: normal; }
+#sidebar button.nav-link {
+    width: 100%;
+    border: 0;
+    text-align: left;
+    background: #ffffff26;
+}
+.phase-chevron { margin-left: auto; transition: transform .2s; }
+[aria-expanded="false"] .phase-chevron { transform: rotate(-90deg); }
+.video-resource {
+    width: 100%;
+    max-width: 880px;
+    margin: 16px auto;
+}
+.video-resource iframe, .video-resource video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 10px;
+    background: #101923;
+}
+.floating-top {
+    position: fixed;
+    right: 18px;
+    bottom: 78px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: #0074B9;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 15px #0003;
+    z-index: 15;
+}
+.floating-top:hover { background: #004470; }
+.step { scroll-margin-top: 85px; }
+@media (max-width: 850px) {
+    .step-layout { grid-template-columns: 1fr; gap: 16px; }
+    .step-media .illustration { max-width: 360px; }
+}
+@media print {
+    .floating-top { display: none !important; }
+}
