@@ -31,7 +31,7 @@
    Solo escritorio: en móvil se conserva la distribución vertical.
 */
 
-@media (min-width: 901px) {
+@media (min-width: 1151px) {
 
     .nav nav {
         align-items: center;
@@ -228,7 +228,7 @@
    y pasa a formar parte del flujo del menú principal.
    ============================================================ */
 
-@media (max-width: 900px) {
+@media (max-width: 1150px) {
 
 
     /* --------------------------------------------------------
@@ -329,6 +329,89 @@
 
     .nav-dropdown-toggle {
         transition: none;
+    }
+
+}
+
+
+/* ============================================================
+   09. V8-3.5 | NAVEGACIÓN RESPONSIVE Y ACCESOS PRINCIPALES
+   El menú móvil se activa hasta 1150px para evitar que los
+   accesos desaparezcan en pantallas intermedias.
+   ============================================================ */
+
+/* 09.1. Accesos exclusivos del menú móvil */
+#main-nav .nav-mobile-actions {
+    display: none;
+}
+
+/* 09.2. Indicador de apertura del submenú */
+.nav-dropdown-toggle[aria-expanded="true"] {
+    transform: rotate(90deg);
+}
+
+@media (max-width: 1150px) {
+
+    /* 09.3. Cabecera y controles de tema y menú */
+    .header .nav {
+        flex-wrap: wrap;
+        padding: 12px 0;
+        gap: 12px;
+    }
+
+    .header .menu-toggle {
+        display: block;
+        margin-left: auto;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .header .nav-actions {
+        margin-left: 0;
+    }
+
+    .header .nav-actions > a {
+        display: none;
+    }
+
+    /* 09.4. Menú desplazable dentro de la altura disponible */
+    .header #main-nav {
+        display: none;
+        order: 5;
+        width: 100%;
+        margin-left: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 14px 4px 20px;
+        max-height: calc(100vh - 100px);
+        max-height: calc(100dvh - 100px);
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+    }
+
+    .header #main-nav.open {
+        display: flex;
+    }
+
+    .header #main-nav > * {
+        flex-shrink: 0;
+    }
+
+    /* 09.5. Contacto y acceso a la plataforma */
+    #main-nav .nav-mobile-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+    }
+
+    #main-nav .nav-mobile-actions .btn {
+        align-self: flex-start;
+        min-height: 44px;
+        color: #fff;
     }
 
 }
