@@ -1,5 +1,0 @@
-SIGNED365 V8-3.4
-Reemplazar js/announcement-shared.js y css/v5.css.
-Conservar los demás archivos y la carpeta assets/vid.
-Se admite file: para el fondo solo si el sitio se abre localmente.
-Alineación vertical del menú en escritorio desde 901px.
