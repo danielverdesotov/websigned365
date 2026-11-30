@@ -33,7 +33,7 @@ window.SIGNED365_ANNOUNCEMENT_CONFIG = {
        Requiere autorización de la categoría marketing.
     */
     youtube: {
-        src: 'https://www.youtube.com/embed/fGr2bNd7W-Y?si=smPdAkSau32ZRXi5',
+        src: 'https://www.youtube.com/embed/3SAsidDqey4?si=citx9dttCBaADxzR',
         title: 'Streaming de Lanzamiento'
     },
 
