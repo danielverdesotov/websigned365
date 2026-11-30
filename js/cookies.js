@@ -123,6 +123,7 @@
 
     function save(preferences) {
         categories.forEach(item => { if (item.required) preferences[item.id] = true; });
+        const revokeAnalytics = current?.preferences?.analytics === true && !preferences.analytics;
         current = { version: cfg.version, preferences, updatedAt: new Date().toISOString() };
         storage.set(current);
         banner.hidden = true;
@@ -130,6 +131,8 @@
         reopen.hidden = false;
         cfg.onConsent?.(preferences);
         document.dispatchEvent(new CustomEvent('signed365:cookie-consent', { detail: { ...preferences } }));
+        /* Reiniciar la página sin cargar Clarity tras revocar analítica. */
+        if (revokeAnalytics && storage.get()?.preferences?.analytics === false) location.reload();
     }
 
     root.addEventListener('click', event => {

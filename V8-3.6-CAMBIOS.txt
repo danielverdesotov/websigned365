@@ -1,0 +1,38 @@
+SIGNED365 Evolution V8-3.6 | Seguridad, optimización y consolidación web
+Base: websigned365-V8_3-5.zip
+
+01. Instalación
+Extraer en una carpeta nueva, no superponer sobre la versión anterior.
+Conservar V8-3.5 como respaldo. No se ha modificado GitHub.
+Eliminar del despliegue los nombres antiguos y comparacion-phv.html.
+
+02. Archivos y mantenimiento
+CSS: components.css reúne v4.css, v5.css y v5-fixes.css; pages.css reúne
+v6-fixes.css, v7.css y v8.css, en su orden anterior. Se conservan módulos
+especializados. JS: video-shared.js sustituye v5-video.js y video-interna.js.
+Se retiran main.js, internas.js, v5.js y soluciones-slider.js/css sin referencias.
+Footer: editar js/footer-shared.js. FAQ: editar js/faq-content.js.
+Navegación: un solo conjunto de accesos, menú móvil hasta 1279px y táctil.
+Se mantienen los destinos de navegación originales y las rutas de video.
+
+03. Renombrados
+factuelectro.html -> facturacion-electronica.html
+firmadoc.html -> firma-de-documentos.html
+gestormulti.html -> gestor-multifirma.html
+blog365.html -> blog.html
+
+04. Privacidad y SEO
+Clarity: carga con autorización, señal consentv2 y recarga al revocar si
+se guardó la preferencia. YouTube: autorización de marketing y retirada
+al revocar. FAQ embebida incluye control de privacidad por requisito de Clarity.
+Instructivo independiente sin cambios. SRI Bootstrap CSS y noopener.
+Noindex temporal en portal; retirar al aprobar publicación. Sitemap y canonical
+pendientes de URL pública definitiva. Blog demostrativo y GIF conservados.
+hero365.jpg reducido a 1920px de ancho; original en respaldo V8-3.5.
+
+05. Validación y pendientes
+Sintaxis JS comprobada con Node. Rutas locales HTML y IDs comprobados.
+Chromium bloqueó navegación file:// por política del entorno; no se certifica
+funcionamiento visual ni en tablets. Validar ambos temas, menú, anuncio,
+FAQ, footer, privacidad, videos y enlaces antes de sustituir producción.
+Clarity y YouTube requieren prueba real de red. No se evaluó hosting ni CVE.

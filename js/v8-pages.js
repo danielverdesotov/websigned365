@@ -17,25 +17,6 @@
         });
     }));
 
-    // 02. FAQ: filtrar de forma instantánea por texto de consulta o respuesta.
-    const search = document.querySelector('#v8-faq-search');
-    const groups = [...document.querySelectorAll('[data-v8-faq-group]')];
-    const empty = document.querySelector('#v8-faq-empty');
-    search?.addEventListener('input', () => {
-        const needle = search.value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-        let visible = 0;
-        groups.forEach(group => {
-            const items = [...group.querySelectorAll('details')];
-            let groupVisible = 0;
-            items.forEach(item => {
-                const text = item.textContent.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-                item.hidden = !text.includes(needle);
-                if (!item.hidden) { groupVisible++; visible++; }
-            });
-            group.hidden = groupVisible === 0;
-        });
-        if (empty) empty.hidden = visible > 0;
-    });
 })();
 
 // V8 | Búsqueda y categorías de preguntas frecuentes.

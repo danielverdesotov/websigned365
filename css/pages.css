@@ -1,0 +1,965 @@
+/* ============================================================
+   BLOQUE 1 | v6-fixes.css
+   ============================================================ */
+/* ============================================================
+   SIGNED365 | V6
+   Correcciones compartidas de contraste
+   Reproductor de video de páginas internas
+   Compatible con temas claro y oscuro
+   ============================================================ */
+
+
+/* ============================================================
+   01. CORRECCIONES DE CONTRASTE | TEMA OSCURO
+   Colores de títulos, tarjetas, recursos y nombres de autores
+   ============================================================ */
+
+
+/* 01.1. Títulos de tarjetas, recursos y nombres de autores */
+
+:root.dark .card h3,
+:root.dark .card .review-person strong,
+:root.dark .cards .card h3,
+:root.dark .resource h3,
+:root.dark .mini-resource h3 {
+    color: #79d5ff !important;
+}
+
+
+/* 01.2. Títulos principales del Hero
+   Aplica tanto a la página de inicio como a las páginas internas.
+*/
+
+:root.dark .internal-hero h1,
+:root.dark .hero h1 {
+    color: #f1f8ff;
+}
+
+
+/* 01.3. Texto destacado de los títulos principales */
+
+:root.dark .internal-hero h1 em,
+:root.dark .hero h1 em {
+    color: #79d5ff;
+}
+
+
+/* ============================================================
+   02. REPRODUCTOR DE VIDEO | PORTADA INTERNA
+   El video de la portada interna es independiente del video
+   de la página de inicio (Home).
+   ============================================================ */
+
+
+/* 02.1. Contenedor principal del reproductor */
+
+.internal-hero-player {
+
+    /* Dimensiones */
+    width: 100%;
+    min-height: 340px;
+
+    /* Proporción del reproductor */
+    aspect-ratio: 760 / 520;
+
+    /* Bordes y control del contenido */
+    border-radius: 20px;
+    overflow: hidden;
+
+    /* Distribución y alineación */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+
+/* ============================================================
+   03. BOTÓN DE REPRODUCCIÓN
+   Dimensiones del área de interacción del video
+   ============================================================ */
+
+.internal-hero-player .video-play-button {
+
+    /* Dimensiones */
+    width: 100%;
+    min-height: 340px;
+    height: 100%;
+
+}
+
+
+/* ============================================================
+   04. CONTENEDOR MULTIMEDIA
+   Distribución del video dentro del reproductor interno
+   ============================================================ */
+
+
+/* 04.1. Contenedor del contenido multimedia */
+
+.internal-hero-player .video-media {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* 04.2. Reproductores de video local y externo
+   Compatible con elementos video e iframe.
+*/
+
+.internal-hero-player .video-media video,
+.internal-hero-player .video-media iframe {
+
+    /* Distribución */
+    display: block;
+
+    /* Dimensiones */
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+
+    /* Ajuste del contenido multimedia */
+    object-fit: contain;
+
+    /* Eliminar bordes */
+    border: 0;
+
+}
+
+
+/* ============================================================
+   05. DISEÑO RESPONSIVE | DISPOSITIVOS MÓVILES
+   Pantallas de hasta 600px
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+
+    /* 05.1. Altura mínima del reproductor en móviles
+       Aplica al contenedor principal, botón de reproducción,
+       videos locales y reproductores externos.
+    */
+
+    .internal-hero-player,
+    .internal-hero-player .video-play-button,
+    .internal-hero-player .video-media video,
+    .internal-hero-player .video-media iframe {
+        min-height: 240px;
+    }
+
+}
+
+
+/* ============================================================
+   FIN DEL ARCHIVO | CONTRASTE Y REPRODUCTOR INTERNO
+   SIGNED365 V6
+   ============================================================ */
+
+
+/* ============================================================
+   BLOQUE 2 | v7.css
+   ============================================================ */
+/* ============================================================
+   SIGNED365 | EVOLUTION V7
+
+   Estilos compartidos de portadas:
+   - Motivos decorativos según el tema.
+   - Mockups de computador y teléfono móvil.
+   - Reproductor de video de Facturación Electrónica.
+   - Adaptación responsive y accesibilidad.
+   ============================================================ */
+
+
+/* ============================================================
+   01. MOTIVOS DECORATIVOS DE LAS PORTADAS
+   Fondos independientes según el tema seleccionado.
+
+   Portadas incluidas:
+   - Inicio.
+   - Soluciones.
+   - Facturación Electrónica.
+
+   El motivo es decorativo y no bloquea las interacciones.
+   ============================================================ */
+
+
+/* 01.1. Motivo decorativo | Tema claro */
+
+#portada,
+#portada-soluciones,
+#portada-facturacion {
+
+    /* Imagen de fondo */
+    background-image: url('../assets/motivo_b.png');
+
+    /* Repetición del motivo */
+    background-repeat: repeat;
+
+    /* Dimensiones del motivo */
+    background-size: 200px 200px;
+
+}
+
+
+/* 01.2. Motivo decorativo | Tema oscuro */
+
+:root.dark #portada,
+:root.dark #portada-soluciones,
+:root.dark #portada-facturacion {
+
+    /* Imagen de fondo */
+    background-image: url('../assets/motivo_a.jfif');
+
+}
+
+
+/* ============================================================
+   02. CONTENEDOR GENERAL DE LOS MOCKUPS
+   Estilos compartidos entre Inicio y Soluciones
+   ============================================================ */
+
+
+/* 02.1. Contenedor principal de dispositivos */
+
+#portada .solutions-devices,
+#portada-soluciones .solutions-devices {
+    min-width: 0;
+}
+
+
+/* 02.2. Escenario de los dispositivos */
+
+#portada .devices-stage,
+#portada-soluciones .devices-stage {
+
+    /* Posicionamiento */
+    position: relative;
+    isolation: isolate;
+
+    /* Dimensiones */
+    width: 100%;
+    max-width: 690px;
+
+    /* Márgenes y espacios internos */
+    margin: 0 auto;
+    padding: 32px 16px 66px 4px;
+
+}
+
+
+/* ============================================================
+   03. MOCKUP DEL COMPUTADOR PORTÁTIL
+   Estructura, marco y pantalla del computador
+   ============================================================ */
+
+
+/* 03.1. Contenedor principal del computador */
+
+#portada .device-laptop,
+#portada-soluciones .device-laptop {
+
+    /* Dimensiones y ubicación */
+    width: 90%;
+    position: relative;
+
+    /* Sombra exterior */
+    filter: drop-shadow(
+        0 22px 20px rgba(9, 27, 48, .19)
+    );
+
+}
+
+
+/* 03.2. Marco exterior de la pantalla */
+
+#portada .laptop-screen-bezel,
+#portada-soluciones .laptop-screen-bezel {
+
+    /* Fondo del marco */
+    background: linear-gradient(
+        145deg,
+        #343c4a,
+        #080c13 70%
+    );
+
+    /* Bordes y dimensiones */
+    border: 10px solid #262015;
+    border-bottom-width: 13px;
+    border-radius: 15px 15px 5px 5px;
+    padding: 3px;
+
+    /* Sombra interior */
+    box-shadow: inset 0 0 0 1px #627184;
+
+}
+
+
+/* 03.3. Área visible de la pantalla */
+
+#portada .laptop-screen,
+#portada-soluciones .laptop-screen {
+
+    /* Proporción de la pantalla */
+    aspect-ratio: 560 / 360;
+
+    /* Posicionamiento y control del contenido */
+    position: relative;
+    overflow: hidden;
+
+    /* Apariencia */
+    background: #fff;
+    border-radius: 2px;
+    box-shadow: none;
+
+}
+
+
+/* ============================================================
+   04. SLIDER DEL COMPUTADOR PORTÁTIL
+   Imágenes, visibilidad y transición entre diapositivas
+   ============================================================ */
+
+
+/* 04.1. Configuración general de las imágenes */
+
+#portada .laptop-screen .hero-slide,
+#portada-soluciones .laptop-screen .hero-slide {
+
+    /* Ubicación */
+    position: absolute;
+    inset: 0;
+
+    /* Dimensiones y ajuste de las imágenes */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    /* Estado inicial */
+    opacity: 0;
+
+    /* Transición entre imágenes */
+    transition: opacity .65s ease;
+
+}
+
+
+/* 04.2. Imagen activa del slider */
+
+#portada .laptop-screen .hero-slide.is-active,
+#portada-soluciones .laptop-screen .hero-slide.is-active {
+    opacity: 1;
+}
+
+
+/* ============================================================
+   05. COMPONENTES INFERIORES DEL COMPUTADOR
+   Bisagra y base del mockup
+   ============================================================ */
+
+
+/* 05.1. Bisagra de la pantalla */
+
+#portada .laptop-hinge,
+#portada-soluciones .laptop-hinge {
+
+    /* Dimensiones */
+    width: 18%;
+    height: 5px;
+
+    /* Apariencia y ubicación */
+    background: #5b6674;
+    margin: auto;
+    border-radius: 0 0 5px 5px;
+
+}
+
+
+/* 05.2. Base inferior del computador */
+
+#portada .laptop-base,
+#portada-soluciones .laptop-base {
+
+    /* Dimensiones y márgenes */
+    height: 18px;
+    margin: 0 -8%;
+
+    /* Degradado de acabado metálico */
+    background: linear-gradient(
+        #dce3e9 0%,
+        #909aa7 64%,
+        #56616d 92%,
+        #e2d5d5
+    );
+
+    /* Forma de la base */
+    border-radius:
+        3px 3px 48% 48% /
+        3px 3px 80% 80%;
+
+    /* Sombra inferior */
+    box-shadow: 0 7px 9px rgba(0, 0, 0, .13);
+
+}
+
+
+/* ============================================================
+   06. MOCKUP DEL TELÉFONO MÓVIL
+   Carcasa, ubicación, dimensiones y pantalla
+   ============================================================ */
+
+
+/* 06.1. Contenedor principal del teléfono */
+
+#portada .device-phone,
+#portada-soluciones .device-phone {
+
+    /* Ubicación y prioridad visual */
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 67px;
+
+    /* Dimensiones y proporción */
+    width: 24%;
+    aspect-ratio: 9 / 18.5;
+    padding: 8px 5px;
+
+    /* Fondo de la carcasa */
+    background: linear-gradient(
+        120deg,
+        #343e4a,
+        #050910 65%
+    );
+
+    /* Bordes y forma */
+    border: 3px solid #252e3c;
+    border-radius: clamp(13px, 2.4vw, 27px);
+
+    /* Sombras exteriores e interiores */
+    box-shadow:
+        0 15px 28px rgba(0, 0, 0, .35),
+        inset 0 0 0 1px #728091;
+
+}
+
+
+/* 06.2. Altavoz superior del teléfono */
+
+#portada .phone-speaker,
+#portada-soluciones .phone-speaker {
+
+    /* Ubicación y prioridad visual */
+    position: absolute;
+    z-index: 3;
+    top: 5px;
+    left: 37%;
+
+    /* Dimensiones */
+    width: 26%;
+    height: 4px;
+
+    /* Apariencia */
+    background: #4b5663;
+    border-radius: 4px;
+
+}
+
+
+/* 06.3. Área visible de la pantalla del teléfono */
+
+#portada .phone-screen,
+#portada-soluciones .phone-screen {
+
+    /* Posicionamiento y control del contenido */
+    position: relative;
+    overflow: hidden;
+
+    /* Dimensiones */
+    width: 100%;
+    height: 100%;
+
+    /* Apariencia */
+    border-radius: clamp(8px, 1.6vw, 19px);
+    background: #edf4fb;
+
+}
+
+
+/* ============================================================
+   07. SLIDER DEL TELÉFONO MÓVIL
+   Imágenes, visibilidad y transición entre diapositivas
+   ============================================================ */
+
+
+/* 07.1. Configuración general de las imágenes */
+
+#portada .phone-slide,
+#portada-soluciones .phone-slide {
+
+    /* Ubicación */
+    position: absolute;
+    inset: 0;
+
+    /* Dimensiones y ajuste de las imágenes */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+
+    /* Estado inicial */
+    opacity: 0;
+
+    /* Transición entre imágenes */
+    transition: opacity .65s ease;
+
+}
+
+
+/* 07.2. Imagen activa del slider */
+
+#portada .phone-slide.is-active,
+#portada-soluciones .phone-slide.is-active {
+    opacity: 1;
+}
+
+
+/* ============================================================
+   08. INDICADORES DE NAVEGACIÓN DE LOS SLIDERS
+   Puntos inferiores para seleccionar las diapositivas
+   ============================================================ */
+
+
+/* 08.1. Contenedor de los indicadores */
+
+#portada .devices-indicators,
+#portada-soluciones .devices-indicators {
+
+    /* Ubicación */
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+
+    /* Distribución y alineación */
+    display: flex;
+    justify-content: center;
+    gap: 11px;
+
+    /* Prioridad visual */
+    z-index: 3;
+
+}
+
+
+/* 08.2. Apariencia general de los indicadores */
+
+#portada .devices-indicators button,
+#portada-soluciones .devices-indicators button {
+
+    /* Dimensiones y forma */
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+
+    /* Colores y bordes */
+    border: 2px solid #0074b9;
+    background: transparent;
+
+    /* Espaciado e interacción */
+    padding: 0;
+    cursor: pointer;
+
+}
+
+
+/* 08.3. Indicador de la diapositiva activa */
+
+#portada .devices-indicators button.is-active,
+#portada-soluciones .devices-indicators button.is-active {
+    background: #0074b9;
+}
+
+
+/* ============================================================
+   09. MOCKUP DE VIDEO | FACTURACIÓN ELECTRÓNICA
+
+   Reproductor independiente integrado en un computador.
+   Estilos exclusivos del contenedor #portada-facturacion.
+
+   No modifica directamente los mockups de Inicio y Soluciones.
+   ============================================================ */
+
+
+/* 09.1. Contenedor principal del computador */
+
+#portada-facturacion .video-laptop {
+
+    /* Posicionamiento */
+    position: relative;
+
+    /* Dimensiones */
+    width: 100%;
+    max-width: 720px;
+
+    /* Alineación */
+    margin: auto;
+
+    /* Sombra exterior */
+    filter: drop-shadow(
+        0 20px 18px rgba(9, 27, 48, .18)
+    );
+
+}
+
+
+/* 09.2. Marco exterior de la pantalla */
+
+#portada-facturacion .video-laptop-bezel {
+
+    /* Bordes y dimensiones */
+    border: 10px solid #242d37;
+    border-bottom-width: 14px;
+    border-radius: 17px 17px 5px 5px;
+    padding: 4px;
+
+    /* Fondo del marco */
+    background: #0c121a;
+
+}
+
+
+/* 09.3. Pantalla del reproductor de video */
+
+#portada-facturacion .video-laptop-screen {
+
+    /* Proporción de la pantalla */
+    aspect-ratio: 16 / 10;
+
+    /* Dimensiones */
+    min-height: 0;
+    width: 100%;
+
+    /* Bordes y control del contenido */
+    border-radius: 4px;
+    overflow: hidden;
+
+}
+
+
+/* 09.4. Botón de reproducción dentro de la pantalla
+   Elimina la altura mínima heredada del reproductor general.
+*/
+
+#portada-facturacion .video-laptop-screen .video-play-button {
+    min-height: 0;
+}
+
+
+/* 09.5. Ajuste de videos locales y reproductores externos
+   Elimina la altura mínima para adaptar el contenido
+   a las dimensiones del mockup.
+*/
+
+#portada-facturacion .video-laptop-screen .video-media video,
+#portada-facturacion .video-laptop-screen .video-media iframe {
+    min-height: 0;
+}
+
+
+/* 09.6. Base inferior del computador */
+
+#portada-facturacion .video-laptop-base {
+
+    /* Dimensiones y márgenes */
+    height: 18px;
+    margin: 0 -6%;
+
+    /* Forma de la base */
+    border-radius: 3px 3px 50% 50%;
+
+    /* Degradado de acabado metálico */
+    background: linear-gradient(
+        #e4eaf0,
+        #8995a4 70%,
+        #dce3eb
+    );
+
+}
+
+
+/* ============================================================
+   10. DISEÑO RESPONSIVE | DISPOSITIVOS MÓVILES
+   Pantallas de hasta 767px
+
+   Ajustes compartidos de los mockups de Inicio y Soluciones.
+   ============================================================ */
+
+@media (max-width: 767px) {
+
+
+    /* 10.1. Espaciado del escenario de dispositivos */
+
+    #portada .devices-stage,
+    #portada-soluciones .devices-stage {
+        padding: 20px 20px 60px 4px;
+    }
+
+
+    /* 10.2. Ajuste de posición del teléfono móvil */
+
+    #portada .device-phone,
+    #portada-soluciones .device-phone {
+        right: 4px;
+        bottom: 58px;
+    }
+
+}
+
+
+/* ============================================================
+   11. DISEÑO RESPONSIVE | PANTALLAS PEQUEÑAS
+   Pantallas de hasta 420px
+
+   Reducción de marcos y componentes de los mockups.
+   ============================================================ */
+
+@media (max-width: 420px) {
+
+
+    /* 11.1. Reducción del marco del computador */
+
+    #portada .laptop-screen-bezel,
+    #portada-soluciones .laptop-screen-bezel {
+        border-width: 5px;
+        border-bottom-width: 8px;
+        padding: 2px;
+    }
+
+
+    /* 11.2. Reducción de la base del computador */
+
+    #portada .laptop-base,
+    #portada-soluciones .laptop-base {
+        height: 12px;
+    }
+
+
+    /* 11.3. Reducción del marco del teléfono móvil */
+
+    #portada .device-phone,
+    #portada-soluciones .device-phone {
+        border-width: 2px;
+        padding: 5px 3px;
+    }
+
+}
+
+
+/* ============================================================
+   12. ACCESIBILIDAD | REDUCCIÓN DE ANIMACIONES
+
+   Desactiva las transiciones de los sliders cuando el usuario
+   ha configurado su dispositivo para reducir el movimiento.
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #portada .hero-slide,
+    #portada-soluciones .hero-slide,
+    #portada .phone-slide,
+    #portada-soluciones .phone-slide {
+        transition: none;
+    }
+
+}
+
+
+/* ============================================================
+   FIN DEL ARCHIVO | ESTILOS COMPARTIDOS DE PORTADAS
+   SIGNED365 EVOLUTION V7
+   ============================================================ */
+
+
+/* ============================================================
+   BLOQUE 3 | v8.css
+   ============================================================ */
+/* ============================================================
+   SIGNED365 | WEB EVOLUTION V8
+   01. Popup centrado fade, 02. Slider móvil, 03. Internas
+   ============================================================ */
+
+/* 01. Popup: conserva la campana y la espera de cinco segundos. */
+.announcement {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+/* Cofiguración del Blur para cubrir fondo general. */
+
+.announcement .announcement-shade {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 15, 30, .65);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .38s ease, visibility .38s;
+}
+.announcement .announcement-panel {
+    position: relative;
+    width: min(91vw, 920px);
+    max-height: min(88dvh, 880px);
+    margin: auto;
+    overflow: auto;
+    border-radius: 18px;
+    background: var(--card, #fff);
+    color: var(--ink, #142b3b);
+    box-shadow: 0 25px 85px rgba(0, 13, 35, .35);
+    transform: translateY(16px) scale(.965);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform .42s cubic-bezier(.18,.8,.24,1), opacity .38s ease, visibility .42s;
+    pointer-events: none;
+}
+.announcement.is-open .announcement-panel {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.announcement.is-open .announcement-shade {
+    opacity: 1;
+    visibility: visible;
+}
+.announcement .announcement-heading {
+    padding: 13px 18px 10px;
+    gap: 10px;
+}
+.announcement .announcement-heading h2 { font-size: clamp(1.05rem, 2vw, 1.4rem); }
+.announcement .announcement-close { width: 40px; height: 40px; font-size: 26px; }
+.announcement .announcement-content { padding: 0 14px 15px; }
+.announcement .announcement-image {
+    width: 100%;
+    max-height: min(67dvh, 690px);
+    object-fit: contain;
+    /* V8-3.2: fondo decorativo gestionado desde announcement-config.js. */
+    background: transparent;
+    border-radius: 10px;
+}
+.announcement .announcement-link { display: block; text-decoration: none; }
+.announcement .announcement-note { text-align: center; color: var(--muted, #536b7b); margin-top: 9px; }
+
+/* 02. El mockup del Home nunca se encoge por las reglas de .hero-art.
+   En pantallas pequeñas mantiene proporciones y deja espacio a la campana. */
+#portada .hero-grid > *, #portada .solutions-devices { min-width: 0; }
+#portada .solutions-devices { width: 100%; max-width: none; }
+#portada .devices-stage {
+    width: 100%;
+    max-width: 740px;
+    min-width: 0;
+    padding: 20px 11% 56px 3%;
+    margin: 0 auto;
+}
+#portada .device-laptop { width: 100%; }
+#portada .device-phone {
+    right: 1%;
+    bottom: 56px;
+    width: 24%;
+    min-width: 0;
+}
+#portada .laptop-screen.hero-slider {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 560 / 360;
+    overflow: hidden;
+}
+#portada .devices-indicators { bottom: 10px; }
+#portada .laptop-screen .hero-slide,
+#portada .phone-screen .phone-slide { display: block; max-width: none; }
+
+@media (max-width: 900px) {
+    #portada .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    #portada .hero-art.solutions-devices { width: 100%; max-width: 650px; margin: 0 auto; }
+}
+@media (max-width: 600px) {
+    #portada .hero-grid { gap: 18px; }
+    #portada .hero-art.solutions-devices { padding: 4px 0 12px; }
+    #portada .devices-stage {
+        width: 100%;
+        max-width: 480px;
+        padding: 10px 12% 47px 1%;
+    }
+    #portada .device-laptop { width: 100%; }
+    #portada .device-phone { right: 1%; bottom: 47px; width: 25%; }
+    #portada .devices-indicators { bottom: 5px; }
+    .announcement .announcement-panel { width: min(94vw, 920px); max-height: 86dvh; }
+    .announcement .announcement-image { max-height: 62dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .announcement .announcement-panel,
+    .announcement .announcement-shade { transition-duration: .01ms; }
+}
+
+/* 03. Páginas internas V8. */
+.v8-hero { background: var(--soft); padding: 88px 0 76px; }
+.v8-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 42px; }
+.v8-hero h1 { margin: 14px 0 20px; }
+.v8-hero h1 em { color: var(--blue); font-style: normal; }
+.v8-hero p { max-width: 540px; }
+.v8-hero-visual { min-height: 300px; display: grid; align-content: center; padding: 28px; border-radius: 22px; background: linear-gradient(140deg,#004470,#0074b9); color: white; }
+.v8-hero-visual .hero-icon { font-size: clamp(3rem, 7vw, 5rem); }
+.v8-hero-visual p { color: #e7f6ff; }
+.v8-article-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
+.v8-resource-card { display: flex; flex-direction: column; overflow: hidden; }
+.v8-resource-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 16px; }
+.v8-resource-card p { flex: 1; }
+.v8-tag { display: inline-flex; align-self: start; padding: 4px 10px; color: var(--blue); background: var(--soft); border-radius: 50px; font-size: .76rem; font-weight: 700; margin-bottom: 8px; }
+.v8-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; justify-content: center; margin: 8px 0 30px; }
+.v8-filter { border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; background: var(--card); color: var(--ink); }
+.v8-filter.is-active, .v8-filter[aria-pressed="true"] { background: #0074b9; color: white; border-color: #0074b9; }
+.v8-search { width: min(100%, 680px); display: block; margin: 0 auto 20px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 11px; padding: 14px 18px; }
+.v8-faq-group { max-width: 880px; margin: 0 auto 40px; }
+.v8-faq-group h3 { color: var(--ink); margin-bottom: 14px; }
+.v8-faq-group details { margin-bottom: 9px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; }
+.v8-faq-group summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.v8-faq-group details p { margin: 10px 0 0; }
+.v8-empty { text-align: center; padding: 18px; color: var(--muted); }
+@media (max-width: 850px) { .v8-hero-grid { grid-template-columns: 1fr; } .v8-article-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) { .v8-article-grid { grid-template-columns: 1fr; } .v8-hero { padding: 64px 0; } .v8-hero-visual { min-height: 200px; } }
+
+/* V8 | Recursos y FAQ: maquetación basada en los bocetos aprobados. */
+.v8-wire-hero{padding:64px 0 58px;text-align:center;background:var(--surface,#f4f7fb)}
+.v8-wire-hero h1{font-size:clamp(2rem,4vw,3.3rem);font-weight:700;margin:12px 0}
+.v8-wire-hero p{max-width:680px;margin:0 auto;color:var(--muted,#526b83);line-height:1.7}
+.v8-wire-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.v8-wire-feature,.v8-wire-card{border:1px solid #d8e3ee;border-radius:16px;background:var(--card,#fff);padding:16px;overflow:hidden}
+.v8-wire-feature img,.v8-wire-card img{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;border-radius:11px}
+.v8-wire-feature h2{font-size:1.45rem;margin:18px 0 10px}.v8-wire-feature p,.v8-wire-card p{line-height:1.65}
+.v8-wire-link,.v8-wire-card a{color:#0074b9;font-weight:700;text-decoration:none}
+.v8-wire-muted{background:var(--surface,#f4f7fb)}
+.v8-wire-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.v8-wire-card h3{font-size:1.16rem;margin:9px 0}.v8-wire-card img{aspect-ratio:16/9}
+.v8-wire-kicker{display:block;margin-top:14px;font-size:.78rem;font-weight:700;color:#0074b9;letter-spacing:.04em}
+.v8-wire-search{max-width:650px;margin:28px auto 0;display:flex;gap:10px;padding:7px;border:1px solid #d2dfeb;border-radius:100px;background:#fff}
+.v8-wire-search input{flex:1;min-width:0;border:0;background:transparent;padding:9px 16px;outline-offset:3px;color:#18364c}
+.v8-wire-search button{border:0;border-radius:100px;background:#0074b9;color:white;padding:9px 25px;font-weight:700}
+.v8-wire-tabs{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
+.v8-wire-tabs button{border:1px solid #d4e0ed;background:var(--card,#fff);color:inherit;border-radius:30px;padding:9px 18px;font-weight:600}
+.v8-wire-tabs button.is-active{background:#004470;color:#fff;border-color:#004470}
+.v8-wire-faq-list{max-width:1050px;margin:auto;display:grid;gap:10px}
+.v8-wire-faq-list details{background:var(--card,#fff);border:1px solid #d4e0ed;border-radius:12px;padding:0 20px}
+.v8-wire-faq-list summary{cursor:pointer;padding:18px 4px;font-weight:650;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.v8-wire-faq-list summary::-webkit-details-marker{display:none}.v8-wire-faq-list summary:after{content:'+';font-size:1.3rem;color:#0074b9}
+.v8-wire-faq-list details[open] summary:after{content:'−'}
+.v8-wire-faq-answer{border-top:1px solid #d4e0ed;padding:15px 4px 20px}.v8-wire-faq-answer p{margin:0;line-height:1.7}
+.v8-wire-help{border:1px solid #94b9d8;border-radius:14px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.v8-wire-help h2{font-size:1.35rem}.v8-wire-help p{margin-bottom:8px}.v8-wire-help a:not(.btn){color:#0074b9}
+.v8-wire-card[hidden],.v8-wire-faq-list details[hidden]{display:none!important}
+[data-theme="dark"] .v8-wire-hero,[data-theme="dark"] .v8-wire-muted,body.dark .v8-wire-hero,body.dark .v8-wire-muted{background:#101b2c}
+[data-theme="dark"] .v8-wire-feature,[data-theme="dark"] .v8-wire-card,[data-theme="dark"] .v8-wire-faq-list details,body.dark .v8-wire-feature,body.dark .v8-wire-card,body.dark .v8-wire-faq-list details{background:#1f3048;color:#f4f8ff;border-color:#3a4d68}
+@media(max-width:760px){.v8-wire-feature-grid,.v8-wire-card-grid{grid-template-columns:1fr}.v8-wire-hero{padding:45px 0}.v8-wire-help{flex-direction:column;align-items:flex-start}.v8-wire-tabs{justify-content:flex-start}.v8-wire-search button{padding:9px 15px}}

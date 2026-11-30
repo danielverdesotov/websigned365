@@ -34,6 +34,13 @@ window.SIGNED365_COOKIES_CONFIG = {
     ],
     /* Scripts opcionales: se ejecutan únicamente tras consentimiento. */
     onConsent: function (preferences) {
+        /* 02. Revocar o conceder consentimiento al servicio ya cargado. */
+        if (window.__signed365ClarityLoaded && typeof window.clarity === 'function') {
+            window.clarity('consentv2', {
+                analytics_Storage: preferences.analytics ? 'granted' : 'denied',
+                ad_Storage: 'denied'
+            });
+        }
         if (preferences.analytics && !window.__signed365ClarityLoaded) {
             window.__signed365ClarityLoaded = true;
             (function (c, l, a, r, i, t, y) {
@@ -44,6 +51,10 @@ window.SIGNED365_COOKIES_CONFIG = {
                 y = l.getElementsByTagName(r)[0];
                 y.parentNode.insertBefore(t, y);
             })(window, document, 'clarity', 'script', 'zb1salco1y');
+            window.clarity('consentv2', {
+                analytics_Storage: 'granted',
+                ad_Storage: 'denied'
+            });
         }
     }
 };

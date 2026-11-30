@@ -23,7 +23,7 @@
     if (nav && menu) {
 
         /* 02.1. Referencias y punto de cambio responsive */
-        const mobile = matchMedia('(max-width: 1150px)');
+        const mobile = matchMedia('(max-width: 1279px), (hover: none) and (pointer: coarse)');
         const dropdowns = Array.from(nav.querySelectorAll('.nav-dropdown'));
 
         /* 02.2. Actualizar estado visual y accesibilidad */
