@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Firma documentos PDF electrónicamente con SIGNED365. Conoce sus herramientas de firma, multifirma y gestión documental." name="description"/>
+<meta content="Conoce la facturación electrónica de SIGNED365: emisión de comprobantes, gestión y herramientas digitales para tu negocio." name="description"/>
 <title>
    Firma de documentos | SIGNED365
   </title>
@@ -20,42 +20,24 @@
 <link href="../css/v5-fixes.css" rel="stylesheet"/>
 <link href="../css/internas.css" rel="stylesheet"/>
 <link href="../css/v6-fixes.css" rel="stylesheet"/>
-<link href="../css/v7.css" rel="stylesheet"/>    <!-- V8 · Popup fade y ajustes visuales -->
+
+<!-- V8 · Popup fade y ajustes visuales -->
+<link href="../css/v7.css" rel="stylesheet"/>  
 <link rel="stylesheet" href="../css/v8.css"/>
+<!-- Cookies: estilos compartidos -->
+<link rel="stylesheet" href="../css/cookies.css"/>
+<!-- Presentación de GIF y capturas de plataforma -->
+<link rel="stylesheet" href="../css/visual-plataforma.css"/>
+<!-- Efecto parallax para el footer -->
+<link rel="stylesheet" href="../css/footer-parallax.css"/>
 
 <!-- Función de PopUp (Anuncio) -->
 <script defer src="../js/announcement-config.js"></script>
 <script defer="" src="../js/announcement-shared.js"></script>
 <script defer="" src="../js/announcement.js"></script>
 
-    <!-- V8 · Motivo de portada según tema, igual que faq.html -->
-    <style>
-        #portada-firma-documentos {
-            background-color: #f3f7fc;
-            background-image: url('../assets/motivo_b.png');
-            background-repeat: repeat;
-            background-size: 200px 200px;
-        }
+<script defer="" src="../js/v4.js"></script>
 
-        :root.dark #portada-firma-documentos {
-            background-color: #101827;
-            background-image: url('../assets/motivo_a.jfif');
-        }
-
-        :root.dark #portada-firma-documentos h1 {
-            color: #ffffff;
-        }
-
-        :root.dark #portada-firma-documentos p {
-            color: #d4e1ef;
-        }
-    </style>
-    <!-- Cookies: estilos compartidos -->
-    <link rel="stylesheet" href="../css/cookies.css"/>
-    <!-- Presentación de GIF y capturas de plataforma -->
-    <link rel="stylesheet" href="../css/visual-plataforma.css"/>
-    <!-- Efecto parallax para el footer -->
-    <link rel="stylesheet" href="../css/footer-parallax.css"/>
 </head>
 <body>
 <a class="skip" href="#contenido">
@@ -78,41 +60,41 @@
                             Inicio
                      </a>
                      <div class="nav-dropdown">
-                            <a href="../pginter/soluciones.html" aria-haspopup="true" class="nav-dropdown-link">
+                            <a href="#otras-soluciones" aria-haspopup="true" class="nav-dropdown-link">
                                    Soluciones
                             </a>
-                            <button aria-controls="firma-submenu" aria-expanded="false" aria-label="Soluciones SIGNED365" class="nav-dropdown-toggle" type="button">
+                            <button aria-controls="soluciones-submenu" aria-expanded="false" aria-label="Soluciones SIGNED365" class="nav-dropdown-toggle" type="button">
                                    &gt;
                             </button>
-                            <div class="nav-submenu" id="firma-submenu">
+                            <div class="nav-submenu" id="soluciones-submenu">
                                    <a href="factuelectro.html">
-                                          Facturar Electrónicamente
+                                          Facturación Electrónica
                                    </a>
                                    <a href="firmadoc.html">
-                                          Firmar de Documentos
+                                          Firma de Documentos
                                    </a>
-                                   <a href="firmadoc.html">
-                                          Multifirma
+                                   <a href="gestormulti.html">
+                                          Gestor Multifirma
                                    </a>
                             </div>
                      </div>
                      <a href="../index.html#planes">
                             Planes
                      </a>
-                     <a href="../index.html#firma">
+                     <a href="#firma">
                             Firma Electrónica
                      </a>
-                     <a href="faq.html">
+                     <a href="#preguntas">
                             Ayuda
                      </a>
                      <div class="nav-dropdown">
                             <a aria-haspopup="true" class="nav-dropdown-link">
                                    Recursos
                             </a>
-                            <button aria-controls="firma-submenu" aria-expanded="false" aria-label="Soluciones SIGNED365" class="nav-dropdown-toggle" type="button">
+                            <button aria-controls="recursos-submenu" aria-expanded="false" aria-label="Soluciones SIGNED365" class="nav-dropdown-toggle" type="button">
                                    &gt;
                             </button>
-                            <div class="nav-submenu" id="firma-submenu">
+                            <div class="nav-submenu" id="recursos-submenu">
                                    <a href="../pginter/blog365.html">
                                           Blog
                                    </a>
@@ -139,7 +121,7 @@
 <!-- 02. CONTENIDO PRINCIPAL -->
 <main id="contenido">
        <!-- 01 · PORTADA -->
-       <section class="section internal-hero" id="portada-firma-documentos">
+       <section class="section internal-hero" id="portada-facturacion">
               <div class="container internal-hero-grid">
                      <div data-reveal="">
                             <span class="eyebrow">
@@ -156,18 +138,18 @@
                             </p>
                             <div class="actions">
                                    <a class="btn btn-primary" href="https://appsigned365.corporaciondfl.com/registro" rel="noopener" target="_blank">
-                                          Prueba SIGNED365 gratis
+                                          REGÍSTRATE
                                    </a>
-                                   <a class="btn btn-outline" href="#solicitar-demo">
-                                          Solicita una demo
+                                   <a class="btn btn-outline" href="https://appsigned365.corporaciondfl.com/" target="_blank">
+                                          YA SOY CLIENTE
                                    </a>
                             </div>
                      </div>
                      <div class="internal-hero-visual" data-reveal="">
                             <div class="video-laptop">
                                    <div class="video-laptop-bezel">
-                                          <div class="video-placeholder video-player video-laptop-screen internal-hero-player" data-video-src="../assets/vid/intro_sig365.mp4" data-video-title="Firma de documentos SIGNED365">
-                                                 <button aria-label="Reproducir video de firma de documentos" class="video-play-button" type="button">
+                                          <div class="video-placeholder video-player video-laptop-screen internal-hero-player" data-video-src="https://www.corporaciondfl.com/es/vids/ss-exitoF/ss-exitoF.mp4" data-video-title="Facturación electrónica SIGNED365">
+                                                 <button aria-label="Reproducir video de Facturación electrónica" class="video-play-button" type="button">
                                                         <span class="play">
                                                                ▶
                                                         </span>
@@ -186,157 +168,320 @@
                      </div>
               </div>
        </section>
-       <!-- 02 · BENEFICIOS -->
-        <section class="section" id="beneficios">
-            <div class="container">
-                <div class="section-heading" data-reveal="">
-                    <span class="eyebrow">VENTAJAS</span>
-                    <h2>Beneficios de firmar documentos con SIGNED365</h2>
-                    <p>Trabaja con documentos digitales desde tu cuenta y reduce tareas manuales.</p>
-                </div>
-                <div class="cards three">
-                    <article class="card" data-reveal="">
-                        <div aria-hidden="true" class="symbol">✍</div>
-                        <h3>Firma electrónica de PDF</h3>
-                        <p>Firma documentos digitales con tu certificado electrónico válido, sin imprimirlos.</p>
-                    </article>
-                    <article class="card" data-reveal="">
-                        <div aria-hidden="true" class="symbol">▤</div>
-                        <h3>Multifirma</h3>
-                        <p>Facilita la firma de documentos que requieren la participación de varias personas.</p>
-                    </article>
-                    <article class="card" data-reveal="">
-                        <div aria-hidden="true" class="symbol">▣</div>
-                        <h3>Gestión documental</h3>
-                        <p>Prepara y organiza tus archivos PDF con las herramientas disponibles en SIGNED365.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-        <!-- 03 · CÓMO FUNCIONA -->
-        <section class="section soft" id="como-funciona">
-            <div class="container">
-                <div class="section-heading" data-reveal="">
-                    <span class="eyebrow">EN CUATRO PASOS</span>
-                    <h2>Cómo firmar un documento</h2>
-                </div>
-                <div class="steps-four">
-                    <article data-reveal=""><span>01</span><h3>Ingresa a tu cuenta</h3><p>Accede a SIGNED365 con tus credenciales.</p></article>
-                    <article data-reveal=""><span>02</span><h3>Prepara el PDF</h3><p>Selecciona el documento que necesitas firmar.</p></article>
-                    <article data-reveal=""><span>03</span><h3>Aplica tu firma</h3><p>Utiliza tu certificado de firma electrónica válido y sigue las indicaciones.</p></article>
-                    <article data-reveal=""><span>04</span><h3>Guarda el resultado</h3><p>Revisa el archivo firmado y consérvalo para tus gestiones.</p></article>
-                </div>
-            </div>
-        </section>
-        <!-- 04 · FUNCIONES PRINCIPALES -->
-        <section class="section" id="funciones">
-            <div class="container">
-                <div class="section-heading" data-reveal="">
-                    <span class="eyebrow">HERRAMIENTAS</span>
-                    <h2>Funciones principales</h2>
-                </div>
-                <div class="feature-row" data-reveal="">
-                    <img class="platform-feature-image" alt="Vista provisional del firmador PDF de SIGNED365" width="560" height="360" loading="lazy" src="../assets/plataforma/firmadoc_ani.gif"/>
-                    <div>
-                        <span class="eyebrow">FIRMA DIGITAL</span>
-                        <h3>Firma documentos desde una interfaz sencilla</h3>
-                        <p>Carga tus documentos PDF y utiliza las herramientas de firma electrónica disponibles en tu cuenta.</p>
-                        <ul class="checks">
-                            <li>Firma de documentos PDF</li>
-                            <li>Uso de certificado electrónico válido</li>
-                            <li>Revisión del documento firmado</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="feature-row reverse" data-reveal="">
-                    <img class="platform-feature-image" alt="Vista provisional de las herramientas de multifirma y gestión PDF" width="830" height="430" loading="lazy" src="../assets/plataforma/firma_ani.gif"/>
-                    <div>
-                        <span class="eyebrow">DOCUMENTOS</span>
-                        <h3>Herramientas para tus archivos PDF</h3>
-                        <p>Complementa la firma con opciones de multifirma, plantillas y consolidación de archivos PDF.</p>
-                        <a class="inline-link" href="https://appsigned365.corporaciondfl.com/" rel="noopener" target="_blank">Comenzar ahora →</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- 05 · OTRAS SOLUCIONES -->
-        <section class="section soft" id="otras-soluciones">
-            <div class="container">
-                <div class="section-heading" data-reveal=""><span class="eyebrow">DESCUBRE MÁS</span><h2>Otras soluciones</h2></div>
-                <div class="cards solution-cards">
-                    <article class="card" data-reveal="">
-                        <div aria-hidden="true" class="symbol">▤</div>
-                        <h3>Facturación electrónica</h3>
-                        <p>Emite y consulta comprobantes electrónicos desde SIGNED365.</p>
-                        <a href="factuelectro.html">Ver más →</a>
-                    </article>
-                    <article class="card" data-reveal="">
-                        <div aria-hidden="true" class="symbol">▧</div>
-                        <h3>Firmar contratos</h3>
-                        <p>Prepara acuerdos digitales y conoce las opciones de firma de contratos.</p>
-                        <a href="#sinlink">Ver más →</a>
-                    </article>
-                </div>
-                <p class="center-link"><a href="soluciones.html">Más información de soluciones →</a></p>
-            </div>
-        </section>
-        <!-- 06 · PREGUNTAS FRECUENTES -->
-        <section class="section" id="preguntas">
-            <div class="container faq-grid">
-                <div data-reveal="">
-                    <span class="eyebrow">AYUDA</span>
-                    <h2>Preguntas frecuentes</h2>
-                    <p>Respuestas a consultas habituales sobre la firma de documentos electrónicos.</p>
-                    <a class="inline-link" href="faq.html">Ver más preguntas →</a>
-                </div>
-                <div class="faq-list" data-reveal="">
-                    <details><summary>¿Qué necesito para firmar un PDF?</summary><p>Un documento PDF, acceso a la plataforma y un certificado de firma electrónica válido.</p></details>
-                    <details><summary>¿Puedo firmar varios documentos?</summary><p>SIGNED365 dispone de herramientas para gestionar documentos y procesos de firma. Consulta las funciones habilitadas en tu cuenta.</p></details>
-                    <details><summary>¿Qué es la multifirma?</summary><p>Es la posibilidad de incorporar firmas de varias personas en un documento, según el proceso que corresponda.</p></details>
-                    <details><summary>¿Puedo usar la plataforma desde el celular?</summary><p>La interfaz se adapta a diferentes tamaños de pantalla. Algunas operaciones pueden depender del dispositivo y del certificado utilizado.</p></details>
-                </div>
-            </div>
-        </section>
-        <!-- 07 · FIRMA Y REQUISITOS -->
-        <section class="section soft" id="firma">
-            <div class="container split">
-                <div data-reveal="">
-                    <span class="eyebrow">TU IDENTIDAD DIGITAL</span>
-                    <h2>¿Aún no tienes firma electrónica?</h2>
-                    <p>Solicita tu certificado de firma electrónica para utilizarlo en tus documentos digitales, de acuerdo con las condiciones del servicio.</p>
-                    <a class="btn btn-primary" href="https://s.ia365.pro/dfl365" target="_blank" rel="noopener">Solicitar firma electrónica</a>
-                </div>
-                <div class="card" data-reveal="">
-                    <h3>Requisitos para solicitar tu firma</h3>
-                    <div aria-label="Tipo de solicitante" class="requirements-tabs" role="tablist">
-                        <button aria-controls="panel-natural" aria-selected="true" class="is-active" id="tab-natural" role="tab" type="button">Persona Natural</button>
-                        <button aria-controls="panel-legal" aria-selected="false" id="tab-legal" role="tab" tabindex="-1" type="button">Representante Legal</button>
-                    </div>
-                    <div aria-labelledby="tab-natural" id="panel-natural" role="tabpanel">
-                        <ul class="checks"><li>Documento de identificación físico vigente.</li><li>Correo electrónico y número de contacto (SMS).</li><li>Respaldo de pago según vigencia.</li><li>Prueba de vida biométrica.</li></ul>
-                    </div>
-                    <div aria-labelledby="tab-legal" hidden="" id="panel-legal" role="tabpanel">
-                        <ul class="checks"><li>Documento de identificación físico vigente.</li><li>Correo electrónico y número de contacto (SMS).</li><li>RUC de la empresa (PDF).</li><li>Estatutos o constitución de la empresa (PDF).</li><li>Nombramiento del representante legal y razón de inscripción (PDF).</li><li>Aceptación del nombramiento (PDF).</li><li>Respaldo de pago según vigencia.</li><li>Prueba de vida biométrica.</li></ul>
-                    </div>
-                    <p class="requirements-note">Utiliza los datos del titular o del representante legal, según corresponda.</p>
-                    <a href="#sinlink">Consultar requisitos completos →</a>
-                </div>
-            </div>
-        </section>
-        <!-- 08 · CTA COMPARTIDO -->
-        <section class="cta" id="solicitar-demo">
-            <div class="container" data-reveal="">
-                <h2>Empieza a firmar documentos con SIGNED365</h2>
-                <p>Regístrate y conoce las herramientas para firmar y gestionar tus archivos PDF.</p>
-                <div class="actions centered">
-                    <a class="btn btn-white" href="https://appsigned365.corporaciondfl.com/registro" rel="noopener" target="_blank">Prueba SIGNED365 gratis</a>
-                    <a class="btn btn-outline-white" href="https://wa.me/593997367365?text=Hola%2C%20quisiera%20una%20demo%20de%20firma%20de%20documentos%20SIGNED365" rel="noopener" target="_blank">Solicita una demo</a>
-                </div>
-                <p>¿Necesitas ayuda? <a href="https://form.jotform.com/signed365/soporte" rel="noopener" target="_blank">Soporte →</a></p>
-            </div>
-        </section>
+       <!-- 02 · FUNCIONES PRINCIPALES -->
+       <section class="section" id="funciones">
+              <div class="container">
+                     <div class="section-heading" data-reveal="">
+                            <span class="eyebrow">
+                                   HERRAMIENTAS
+                            </span>
+                            <h2>
+                                   Funciones principales
+                            </h2>
+                     </div>
+                     <div class="feature-row" data-reveal="">
+                            <img class="platform-feature-image" alt="Vista provisional del firmador PDF de SIGNED365" width="560" height="360" loading="lazy" src="../assets/plataforma/firmadoc_ani.gif"/>
+                            <div>
+                                   <span class="eyebrow">FIRMADOR DOCUMENTAL</span>
+                                   <h3>Firma documentos desde una interfaz sencilla</h3>
+                                   <p>
+                                          Carga tus documentos PDF y utiliza las herramientas de firma electrónica disponibles en tu cuenta.
+                                   </p>
+                                   <ul class="checks">
+                                          <li>Firma de documentos PDF.</li>
+                                          <li>Uso de certificado electrónico válido.</li>
+                                          <li>Revisión del documento firmado.</li>
+                                   </ul>
+                            </div>
+                     </div>
+                     <div class="feature-row reverse" data-reveal="">
+                            <img class="platform-feature-image" alt="Crear Cliente en SIGNED365" width="850" height="590" loading="lazy" src="../assets/plataforma/gestion_ani.gif"/>
+                            <div>
+                                   <span class="eyebrow">DOCUMENTOS</span>
+                                   <h3>Herramientas para tus archivos PDF</h3>
+                                   <p>
+                                          Complementa la firma con opciones de multifirma, plantillas y consolidación de archivos PDF.<br>
+                                   </p>
+                                   <a class="inline-link" href="https://appsigned365.corporaciondfl.com/" rel="noopener" target="_blank">
+                                          Comenzar ahora →
+                                   </a>
+                            </div>
+                     </div>
+              </div>
+       </section>
+       <!-- 03 · CÓMO FUNCIONA -->
+       <section class="section soft" id="como-funciona">
+              <div class="container">
+                     <div class="section-heading" data-reveal="">
+                            <span class="eyebrow">
+                                   EN CUATRO PASOS
+                            </span>
+                            <h2>
+                                   Cómo firmar un documento
+                            </h2>
+                     </div>
+                     <div class="steps-four">
+                            <article data-reveal="">
+                                   <span>01</span>
+                                   <h3>Ingresa a tu cuenta</h3>
+                                   <p>
+                                          Accede a SIGNED365 con tus credenciales.
+                                   </p>
+                            </article>
+                            <article data-reveal="">
+                                   <span>02</span>
+                                   <h3>Prepara el PDF</h3>
+                                   <p>
+                                          Selecciona el documento que necesitas firmar.
+                                   </p>
+                            </article>
+                            <article data-reveal="">
+                                   <span>03</span>
+                                   <h3>Aplica tu firma</h3>
+                                   <p>
+                                          Utiliza tu certificado de firma electrónica válido y sigue las indicaciones.
+                                   </p>
+                            </article>
+                            <article data-reveal="">
+                                   <span>04</span>
+                                   <h3>Guarda el resultado</h3>
+                                   <p>
+                                          Revisa el archivo firmado y consérvalo para tus gestiones.
+                                   </p>
+                            </article>
+                     </div>
+              </div>
+       </section>
+       <!-- 04 · BENEFICIOS -->
+       <section class="section" id="beneficios">
+              <div class="container">
+                     <div class="section-heading" data-reveal="">
+                            <span class="eyebrow">VENTAJAS</span>
+                            <h2>Beneficios de firmar documentos con SIGNED365</h2>
+                            <p>
+                                   Trabaja con documentos digitales desde tu cuenta y reduce tareas manuales.
+                            </p>
+                     </div>
+                     <div class="cards three">
+                            <article class="card" data-reveal="">
+                                   <div aria-hidden="true" class="symbol">
+                                          ✍
+                                   </div>
+                                   <h3>
+                                          Firma electrónica de PDF
+                                   </h3>
+                                   <p>
+                                          Firma documentos digitales con tu certificado electrónico válido, sin imprimirlos.
+                                   </p>
+                            </article>
+                            <article class="card" data-reveal="">
+                                   <div aria-hidden="true" class="symbol">
+                                          ▧
+                                   </div>
+                                   <h3>
+                                          Firma masiva
+                                   </h3>
+                                   <p>
+                                          Facilita la firma de documentos que requieren la participación de varias personas.
+                                   </p>
+                            </article>
+                            <article class="card" data-reveal="">
+                                   <div aria-hidden="true" class="symbol">
+                                          ▤
+                                   </div>
+                                   <h3>
+                                          Gestión documental
+                                   </h3>
+                                   <p>
+                                          Prepara y organiza tus archivos PDF con las herramientas disponibles en SIGNED365.
+                                   </p>
+                            </article>
+                     </div>
+              </div>
+       </section>
+       <!-- 05. FIRMA Y REQUISITOS -->
+       <section class="section soft" id="firma">
+              <div class="container split">
+                     <div data-reveal="">
+                            <span class="eyebrow">TU IDENTIDAD DIGITAL</span>
+                            <h2>¿Aún no tienes firma electrónica?</h2>
+                            <p>
+                                   Solicita tu certificado de firma electrónica para utilizarlo en tus documentos digitales, de acuerdo con las condiciones del servicio.
+                            </p>
+                            <a class="btn btn-primary" href="https://s.ia365.pro/dfl365" target="_blank">
+                                   Solicitar  firma !Ahora!
+                            </a>
+                            <!-- TEMPORIZADOR SIGNED DAY -->
+                            <div aria-label="Promoción SIGNED DAY" class="container signed-day" hidden="" id="signed-day">
+                                   <div class="signed-day-title">
+                                          SIGNED DAY
+                                          <span>
+                                                 La promoción termina en:
+                                          </span>
+                                   </div>
+                                   <div aria-live="off" class="signed-day-clock" role="timer">
+                                          <div>
+                                                 <strong id="sd-hours">00</strong>
+                                                 <span>HORAS</span>
+                                          </div>
+                                          <div>
+                                                 <strong id="sd-minutes">00</strong>
+                                                 <span>MIN</span>
+                                          </div>
+                                          <div>
+                                                 <strong id="sd-seconds">00</strong>
+                                                 <span>SEG</span>
+                                          </div>
+                                   </div>
+                                   <p>¡Cada Jueves! 20% de descuento.</p>
+                            </div>
+                     </div>
+                     <div class="card" data-reveal="">
+                            <h3>Requisitos</h3>
+                            <div aria-label="Tipo de solicitante" class="requirements-tabs" role="tablist">
+                                   <button aria-controls="panel-natural" aria-selected="true" class="is-active" id="tab-natural" role="tab" type="button">
+                                          Persona Natural
+                                   </button>
+                                   <button aria-controls="panel-legal" aria-selected="false" id="tab-legal" role="tab" tabindex="-1" type="button">
+                                          Representante Legal
+                                   </button>
+                            </div>
+                            <div aria-labelledby="tab-natural" id="panel-natural" role="tabpanel">
+                                   <ul class="checks">
+                                          <li>Documento de identificación físico vigente.</li>
+                                          <li>Correo electrónico y número de contacto (SMS).</li>
+                                          <li>Respaldo de pago según vigencia.</li>
+                                          <li>Prueba de vida biométrica.</li>
+                                   </ul>
+                            </div>
+                            <div aria-labelledby="tab-legal" hidden="" id="panel-legal" role="tabpanel">
+                                   <ul class="checks">
+                                          <li>Documento de identificación físico vigente.</li>
+                                          <li>Correo electrónico y número de contacto (SMS).</li>
+                                          <li>RUC de la empresa (PDF).</li>
+                                          <li>Estatutos o Constitución de la empresa (PDF).</li>
+                                          <li>Nombramiento del representante legal (PDF).</li>
+                                          <li>Razón de inscripción del nombramiento (PDF).</li>
+                                          <li> de nombramiento del representante (PDF).</li>
+                                          <li>Respaldo de pago según vigencia.</li>
+                                          <li>Prueba de vida biométrica.</li>
+                                   </ul>
+                            </div>
+                            <p class="requirements-note">
+                                   Utilizar información personal y/o del representante legal.
+                            </p>
+                     </div>
+              </div>
+       </section>
+       <!-- 06 · PREGUNTAS FRECUENTES -->
+       <section class="section" id="preguntas">
+              <div class="container faq-grid">
+                     <div data-reveal="">
+                            <span class="eyebrow">AYUDA</span>
+                            <h2>Preguntas frecuentes</h2>
+                            <p>Respuestas a consultas habituales sobre la firma de documentos electrónicos.</p>
+                            <a class="inline-link" href="faq.html">
+                                   Ver más preguntas (FAQ's) →
+                            </a>
+                     </div>
+                     <div class="faq-list" data-reveal="">
+                            <details>
+                                   <summary>¿Qué necesito para firmar un PDF?</summary>
+                                   <p>
+                                          Un documento PDF, acceso a la plataforma y un certificado de firma electrónica válido.<br>
+                                   </p>
+                            </details>
+                            <details>
+                                   <summary>¿Puedo firmar varios documentos?</summary>
+                                   <p>
+                                          SIGNED365 dispone de herramientas para gestionar documentos y procesos de firma.<br>
+                                          Consulta las funciones habilitadas en tu cuenta.<br>
+                                   </p>
+                            </details>
+                            <details>
+                                   <summary>¿Qué es la multifirma?</summary>
+                                   <p>
+                                          Es la posibilidad de incorporar firmas de varias personas en un documento, según el proceso que corresponda.<br>
+                                   </p>
+                            </details>
+                            <details>
+                                   <summary>¿Puedo usar la plataforma desde el celular?</summary>
+                                   <p>
+                                          La interfaz se adapta a diferentes tamaños de pantalla.<br>
+                                          Algunas operaciones pueden depender del dispositivo y del certificado utilizado.<br>
+                                   </p>
+                            </details>
+                     </div>
+              </div>
+       </section>
+       <!-- 07 · OTRAS SOLUCIONES -->
+       <section class="section soft" id="otras-soluciones">
+              <div class="container">
+                     <div class="section-heading" data-reveal="">
+                            <span class="eyebrow">
+                                   DESCUBRE MÁS
+                            </span>
+                            <h2>
+                                   Otras soluciones
+                            </h2>
+                     </div>
+                     <div class="cards solution-cards">
+                            <article class="card" data-reveal="">
+                                   <div aria-hidden="true" class="symbol">
+                                          ▤
+                                   </div>
+                                   <h3>Facturación electrónica</h3>
+                                   <p>
+                                          Emite y administra comprobantes electrónicos desde una misma plataforma.
+                                   </p>
+                                   <a href="factuelectro.html">
+                                          Ver más →
+                                   </a>
+                            </article>
+                            <article class="card" data-reveal="">
+                                   <div aria-hidden="true" class="symbol">
+                                          ▣
+                                   </div>
+                                   <h3>Gestor multifirma</h3>
+                                   <p>
+                                          Prepara y firma acuerdos con un flujo digital más sencillo para varias personas.
+                                   </p>
+                                   <a href="gestormulti.html">
+                                          Ver más →
+                                   </a>
+                            </article>
+                     </div>
+                     <p class="center-link">
+                     <a href="soluciones.html">
+                            Más información de soluciones →
+                     </a>
+                     </p>
+              </div>
+       </section>
+       <!-- 08 · CTA COMPARTIDO -->
+       <section class="cta" id="solicitar-demo">
+              <div class="container" data-reveal="">
+                     <h2>Empieza a firmar documentos con SIGNED365</h2>
+                     <p>Regístrate y conoce las herramientas para firmar y gestionar tus archivos PDF.</p>
+                     <div class="actions centered">
+                            <a class="btn btn-white" href="https://appsigned365.corporaciondfl.com/registro" rel="noopener" target="_blank">
+                                   REGÍSTRATE
+                            </a>
+                            <a class="btn btn-outline-white" href="https://appsigned365.corporaciondfl.com/login" rel="noopener" target="_blank">
+                                   Ir a SIGNED365
+                            </a>
+                     </div>
+                     <p>
+                            ¿Quieres demostración?
+                                   ||
+                            <a href="https://wa.me/593997367365?text=Hola%2C%20quisiera%20una%20demo%20de%20su%20plataforma%20SIGNED365" rel="noopener" target="_blank">
+                                   Solicitar demo →
+                            </a>
+                     </p>
+              </div>
+       </section>
 </main>
-<!-- 03. PIE DE PÁGINA -->
+<!-- 10. PIE DE PÁGINA -->
 <footer class="footer footerfondo" id="contacto">
     <div class="container footer-grid">
         <div>
@@ -353,49 +498,46 @@
             </p>
         </div>
         <div>
-            <h3>
-                Soluciones
-            </h3>
-            <a href="factuelectro.html">
-                Facturación
-            </a>
-            <a href="../index.html#firma">
-                Firma electrónica
-            </a>
-            <a href="../index.html#planes">
-                Planes
-            </a>
+            <h3>Soluciones</h3>
+              <a href="factuelectro.html">
+                     Facturación
+              </a>
+              <a href="../index.html#firma">
+                     Firma electrónica
+              </a>
+              <a href="../index.html#planes">
+                     Planes
+              </a>
         </div>
         <div>
-            <h3>
-                Recursos
-            </h3>
-            <a href="../index.html#funciona">
-                Cómo funciona
-            </a>
-            <a href="../index.html#recursos">
-                Blog y guías
-            </a>
-            <a href="../index.html#casos">
-                Casos de uso
-            </a>
+            <h3>Recursos</h3>
+              <a href="../manualsig365/index.html" target="_blank">
+                     Instructivo digital
+              </a>
+              <a href="../index.html#funciona">
+                     Cómo funciona
+              </a>
+              <a href="../index.html#recursos">
+                     Blog y guías
+              </a>
+              <a href="../index.html#casos">
+                     Casos de uso
+              </a>
         </div>
         <div id="ayuda">
-            <h3>
-                Ayuda
-            </h3>
-            <a href="faq.html">
-                Preguntas frecuentes
-            </a>
-            <a href="https://www.corporaciondfl.com/es/sugerencias_quejas.html#sugerencias" id="ejercicioderechos" target="_blank">
-                Ejercicio de Derechos
-            </a>
-            <a href="https://wa.me/593997367365?text=Hola%2C%20necesito%20chat%20con%20un%20asesor%20de%20SIGNED365,%20escribo%20desde%20la%20web." target="_blank">
-                Chat con asesor
-            </a>
-            <a href="https://form.jotform.com/signed365/soporte" rel="noopener" target="_blank">
-                Crear ticket
-            </a>
+            <h3>Ayuda</h3>
+              <a href="faq.html">
+                     Preguntas frecuentes
+              </a>
+              <a href="https://www.corporaciondfl.com/es/sugerencias_quejas.html#sugerencias" id="ejercicioderechos" target="_blank">
+                     Ejercicio de Derechos
+              </a>
+              <a href="https://wa.me/593997367365?text=Hola%2C%20necesito%20chat%20con%20un%20asesor%20de%20SIGNED365,%20escribo%20desde%20la%20web." target="_blank">
+                     Chat con asesor
+              </a>
+              <a href="https://form.jotform.com/signed365/soporte" rel="noopener" target="_blank">
+                     Crear ticket
+              </a>
             <!-- Modal Legal   -->
             <button aria-controls="legal-modal" aria-haspopup="dialog" class="footer-legal-trigger" id="legal-open" type="button">
                 <span aria-hidden="true">
@@ -405,17 +547,15 @@
             </button>
         </div>
         <div>
-            <h3>
-                Contacto
-            </h3>
-            <p>
-                Ventas: +593997367365<br/>
-                Soporte: +593989107058<br/>
-                ventas@corporaciondfl.com<br/>
-            </p>
-            <a href="https://www.corporaciondfl.com/" rel="noopener" target="_blank">
-                Visitar Corporación DFL →
-            </a>
+            <h3>Contacto</h3>
+              <p>
+                     Ventas: +593997367365<br/>
+                     Soporte: +593989107058<br/>
+                     ventas@corporaciondfl.com<br/>
+              </p>
+              <a href="https://www.corporaciondfl.com/" rel="noopener" target="_blank">
+                     Visitar Corporación DFL →
+              </a>
         </div>
     </div>
     <div class="container footer-bottom">
@@ -518,6 +658,7 @@
 <script defer="True" src="../js/v7-shared.js"></script>
 <script defer="True" src="../js/v7-links.js"></script>
 <script defer="True" src="../js/v7-devices.js"></script>
+
 <!-- Cookies: configuración y gestor compartidos -->
 <script defer src="../js/cookies-config.js"></script>
 <script defer src="../js/cookies.js"></script>
