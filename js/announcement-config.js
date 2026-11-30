@@ -22,7 +22,7 @@ window.SIGNED365_ANNOUNCEMENT_CONFIG = {
     note: '.:: Verlo en YouTube ::.',
     playLabel: 'Ir al Streaming',
     /* Enlace de la nota inferior; usar '' para mostrar solo texto. */
-    noteUrl: 'https://www.youtube.com/@signed365',
+    noteUrl: 'https://www.youtube.com/live/3SAsidDqey4',
 
     /* 03. IMAGEN | Ruta relativa a la raíz del sitio */
     image: 'assets/popup/streaming365-b.png',
@@ -49,7 +49,7 @@ window.SIGNED365_ANNOUNCEMENT_CONFIG = {
     },
 
     /* 06. ENLACE EXTERNO | Usado en modalidad image */
-    url: 'https://www.youtube.com/@signed365',
+    url: 'https://www.youtube.com/live/3SAsidDqey4',
     openNewTab: true,
 
     /* 07. APERTURA Y CAMPAÑA
