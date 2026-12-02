@@ -1,7 +1,0 @@
-SIGNED365 Evolution V8-3.5
-Reemplazar los archivos respetando sus carpetas.
-No modificar assets ni otros scripts.
-Menú móvil hasta 1150px; escritorio desde 1151px.
-Recargar con Ctrl+F5.
-Comprobar ambos submenús, Contacto, acceso, tema y desplazamiento.
-Auditoría integral pendiente de la siguiente etapa.
