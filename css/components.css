@@ -103,6 +103,74 @@ a.btn-primary:hover, a.btn-primary:focus-visible { background: #004470; border-c
 .legal-body h3 { font-size: 1.05rem; }
 .legal-footer { display: flex; gap: 14px; align-items: center; justify-content: space-between; padding: 14px 28px; border-top: 1px solid var(--line); }
 .legal-footer small { color: var(--muted); }
+/* 08.1. Modal legal: contenedor del enlace externo. */
+#legal-modal .legal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* 08.2. Botón Ver más: apariencia y contraste. */
+#legal-modal .legal-more-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 10px 24px;
+    background-color: #0074b9;
+    color: #ffffff;
+    border: 1px solid #0074b9;
+    border-radius: 8px;
+    font-family: var(--font-body, Arial, sans-serif);
+    font-size: .90rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+
+/* 08.3. Interacción y navegación por teclado. */
+#legal-modal .legal-more-button:hover,
+#legal-modal .legal-more-button:focus-visible {
+    background-color: #004470;
+    border-color: #004470;
+    color: #ffffff;
+}
+
+#legal-modal .legal-more-button:focus-visible {
+    outline: 2px solid #0074b9;
+    outline-offset: 3px;
+}
+
+/* 08.4. Contraste en tema oscuro. */
+:root.dark #legal-modal .legal-more-button:hover,
+:root.dark #legal-modal .legal-more-button:focus-visible {
+    border-color: #79d5ff;
+    color: #ffffff;
+}
+
+:root.dark #legal-modal .legal-more-button:focus-visible {
+    outline-color: #79d5ff;
+}
+
+/* 08.5. Adaptación a pantallas pequeñas. */
+@media (max-width: 575px) {
+    #legal-modal .legal-more-button {
+        width: 100%;
+    }
+}
+
+/* 08.6. Accesibilidad: reducción de movimiento. */
+@media (prefers-reduced-motion: reduce) {
+    #legal-modal .legal-more-button {
+        transition: none;
+    }
+}
+
 @media (max-width: 767px) {
     .logo { width: 122px; }
     .brand-logo { max-height: 56px; }
