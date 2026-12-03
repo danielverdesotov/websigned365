@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/cookies.css"/>
     <!-- Parallax exclusivo de la portada del INDEX -->
     <link rel="stylesheet" href="css/hero-parallax.css"/>
+    <link rel="stylesheet" href="css/home-banner-v9.css"/>
     <!-- Parallax reutilizable del fondo del footer -->
     <link rel="stylesheet" href="css/footer-parallax.css"/>
     
@@ -163,35 +164,17 @@
                 Marca registrada por Corporación DFL Cía. Ltda.
             </p>
             </div>
-            <div class="hero-art solutions-devices" data-reveal="">
-                <div aria-label="Vistas de la plataforma SIGNED365 en computador y celular" class="devices-stage">
-                    <!-- Computador: conserva las clases originales del slider V4 -->
-                    <div class="device-laptop">
-                        <div class="laptop-screen-bezel">
-                            <div aria-label="Capturas de SIGNED365" class="laptop-screen hero-slider">
-                                <img alt="SIGNED365: vista de emisión de facturas" class="hero-slide is-active" fetchpriority="high" src="assets/plataforma/soluci_01.png"/>
-                                <img alt="SIGNED365: guía de emisión" class="hero-slide" loading="lazy" src="assets/plataforma/soluci_02.png"/>
-                                <img alt="SIGNED365: registro de clientes" class="hero-slide" loading="lazy" src="assets/plataforma/soluci_03.png"/>
-                            </div>
-                        </div>
-                        <div aria-hidden="true" class="laptop-hinge"></div>
-                        <div aria-hidden="true" class="laptop-base"></div>
+            <!-- V9 · Slider de imágenes transparentes, sin marco exterior. -->
+            <div class="hero-art home-banner-v9" data-reveal="">
+                <div class="home-banner-stage" aria-label="Vistas de SIGNED365 en computador y celular">
+                    <div class="home-banner-motion">
+                        <img class="hero-slide is-active" src="assets/img/banner_prin/banner1-home.png" alt="SIGNED365 en computador: facturación, documentos y plantillas" width="1078" height="812" fetchpriority="high"/>
+                        <img class="hero-slide" src="assets/img/banner_prin/banner2-home.png" alt="SIGNED365 en dispositivo móvil" width="1048" height="1016"/>
                     </div>
-                    <!-- Celular: sincronizado con el slider del computador -->
-                    <div aria-label="Vista adaptable de las capturas en celular" class="device-phone">
-                        <div aria-hidden="true" class="phone-speaker"></div>
-                        <div class="phone-screen">
-                            <img alt="SIGNED365 - Todo en uno" class="phone-slide is-active" src="assets/plataforma/soluci_01M.png"/>
-                            <img alt="SIGNED365 - Todo en uno" class="phone-slide" loading="lazy" src="assets/plataforma/soluci_02.png"/>
-                            <img alt="SIGNED365 - Todo en uno" class="phone-slide" loading="lazy" src="assets/plataforma/soluci_03.png"/>
-                        </div>
-                    </div>
-                    <!-- Los indicadores controlan el slider existente cada 3 segundos -->
-                    <div aria-label="Seleccionar captura" class="slider-indicators devices-indicators">
-                        <button aria-current="true" aria-label="Captura 1" class="is-active" type="button"></button>
-                        <button aria-label="Captura 2" type="button"></button>
-                        <button aria-label="Captura 3" type="button"></button>
-                    </div>
+                </div>
+                <div class="slider-indicators home-banner-indicators" aria-label="Seleccionar captura">
+                    <button aria-current="true" aria-label="Vista de computador" class="is-active" type="button"></button>
+                    <button aria-label="Vista de celular" type="button"></button>
                 </div>
             </div>
         </div>
@@ -878,7 +861,7 @@
 <script defer="" src="js/video-shared.js"></script>
 <script defer="True" src="js/v7-shared.js"></script>
 <script defer="True" src="js/v7-links.js"></script>
-<script defer="True" src="js/v7-devices.js"></script>    
+<script defer src="js/home-banner-v9.js"></script>    
 <!-- V8-3 | Configuración central del anuncio multimedia -->
 <script defer src="js/announcement-config.js"></script>
 <script defer src="js/announcement-shared.js"></script>

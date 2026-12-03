@@ -1,0 +1,107 @@
+/* ============================================================
+   SIGNED365 | V9.1 · Slider principal sin marco
+   ============================================================ */
+
+/* 01. Escenario ampliado y alineación con la base del hero. */
+#portada.hero {
+    padding-bottom: 0;
+}
+
+#portada .hero-grid {
+    align-items: stretch;
+}
+
+#portada .hero-grid > :first-child {
+    align-self: center;
+    padding-bottom: 95px;
+}
+
+#portada .home-banner-v9 {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    align-self: stretch;
+}
+
+#portada .home-banner-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: clamp(460px, 44vw, 650px);
+}
+
+#portada .home-banner-motion {
+    position: absolute;
+    inset: 0;
+}
+
+#portada .home-banner-motion .hero-slide {
+    object-fit: contain;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    pointer-events: none;
+    transition: opacity .8s ease-in-out, transform .28s ease-out;
+    transform: translate3d(var(--banner-x, 0px), var(--banner-y, 0px), 0);
+}
+
+/* 02. Teléfono: alineación inferior permanente.
+   Solo se desplaza horizontalmente para no separarse de la base. */
+#portada .home-banner-motion .hero-slide:nth-child(2) {
+    object-position: center bottom;
+    transform: translate3d(var(--banner-x, 0px), 0, 0);
+}
+
+/* 03. Destello suave que conserva la transparencia del PNG. */
+#portada .home-banner-motion .hero-slide.is-active {
+    animation: home-banner-glow 5s ease-in-out infinite;
+}
+
+@keyframes home-banner-glow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.08) drop-shadow(0 0 9px rgba(70, 183, 241, .25)); }
+}
+
+/* 04. Indicadores ocultos; se conserva el cambio automático. */
+#portada .home-banner-indicators {
+    display: none;
+}
+
+/* 05. Escritorio: aprovechar el espacio lateral disponible. */
+@media (min-width: 901px) {
+    #portada .home-banner-stage {
+        width: calc(100% + clamp(44px, 9vw, 140px));
+        margin-left: -24px;
+    }
+}
+
+/* 06. Tabletas y móviles: mantener la imagen dentro de la pantalla. */
+@media (max-width: 900px) {
+    #portada .hero-grid > :first-child {
+        padding-bottom: 0;
+    }
+
+    #portada .home-banner-v9 {
+        max-width: 740px;
+        margin: 0 auto;
+    }
+
+    #portada .home-banner-stage {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 1 / 1;
+    }
+}
+
+/* 07. Accesibilidad. */
+@media (prefers-reduced-motion: reduce) {
+    #portada .home-banner-motion .hero-slide,
+    #portada .home-banner-motion .hero-slide:nth-child(2) {
+        transform: none;
+        animation: none;
+        transition: none;
+    }
+}

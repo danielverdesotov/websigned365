@@ -1,26 +1,49 @@
-/* SIGNED365 · Imágenes de funciones · Compartido por páginas internas. */
-.feature-row > img.platform-feature-image {
+/* ============================================================
+   SIGNED365 | V9.1 · Imágenes de funciones principales
+   Compartido por las tres páginas internas de soluciones.
+   ============================================================ */
+
+/* 01. Imagen sin marco, fondo ni sombra exterior. */
+#funciones .feature-row > img.platform-feature-image {
     display: block;
     width: 100%;
+    max-width: none;
+    min-width: 0;
     height: auto;
     object-fit: contain;
-    border: 2px solid rgba(0, 116, 185, 0.90);
-    border-radius: 18px;
-    background: rgba(0, 181, 204, .055);
-    box-shadow: 0 0 0 5px rgba(0, 181, 204, .07),
-                0 14px 38px rgba(0, 91, 117, .13);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    justify-self: center;
+    transform: translate3d(var(--feature-x, 0px), var(--feature-y, 0px), 0);
+    transition: transform .28s ease-out;
+    animation: feature-glow 6s ease-in-out infinite;
 }
-:root.dark .feature-row > img.platform-feature-image,
-body.dark .feature-row > img.platform-feature-image,
-[data-theme="dark"] .feature-row > img.platform-feature-image {
-    border-color: rgba(80, 218, 235, 0.90);
-    background: rgba(58, 184, 208, .09);
-    box-shadow: 0 0 0 5px rgba(58, 184, 208, .09),
-                0 14px 38px rgba(0, 0, 0, .28);
+
+/* 02. Ampliación en escritorio sin invadir la columna de texto.
+   El ancho adicional se adapta al margen disponible. */
+@media (min-width: 901px) {
+    #funciones .feature-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    #funciones .feature-row > img.platform-feature-image {
+        width: calc(100% + clamp(28px, calc((100vw - 1160px) / 2 + 28px), 72px));
+    }
 }
-@media (max-width: 780px) {
-    .feature-row > img.platform-feature-image {
-        max-width: 100%;
-        border-radius: 13px;
+
+/* 03. Destello suave sin modificar las proporciones. */
+@keyframes feature-glow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.07) drop-shadow(0 0 8px rgba(70, 183, 241, .22)); }
+}
+
+/* 04. Accesibilidad. */
+@media (prefers-reduced-motion: reduce) {
+    #funciones .feature-row > img.platform-feature-image {
+        animation: none;
+        transform: none;
+        transition: none;
     }
 }
