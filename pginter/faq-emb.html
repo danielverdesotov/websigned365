@@ -76,7 +76,9 @@
 <main id="contenido">
 <!-- 01. PORTADA Y BUSCADOR -->
 <section class="v8-wire-hero"><div class="container">
-    
+    <h1>
+        Preguntas frecuentes
+    </h1>
     <form class="v8-wire-search" id="v8-faq-form" role="search">
         <label class="visually-hidden" for="v8-faq-search">
             Buscar una pregunta
@@ -92,6 +94,26 @@
 <!-- 02. CATEGORÍAS Y PREGUNTAS DESPLEGABLES -->
 <section class="section" id="preguntas">
     <div class="container">
+        <div aria-label="Categorías de preguntas" class="v8-wire-tabs">
+            <button aria-pressed="true" class="is-active" data-v8-faq-filter="Todas" type="button">
+                Todas
+            </button>
+            <button aria-pressed="false" class="" data-v8-faq-filter="Cuenta" type="button">
+                Cuenta
+            </button>
+            <button aria-pressed="false" class="" data-v8-faq-filter="Firma electrónica" type="button">
+                Firma electrónica
+            </button>
+            <button aria-pressed="false" class="" data-v8-faq-filter="Facturación" type="button">
+                Facturación
+            </button>
+            <button aria-pressed="false" class="" data-v8-faq-filter="Planes y pagos" type="button">
+                Planes y pagos
+            </button>
+            <button aria-pressed="false" class="" data-v8-faq-filter="Soluciones" type="button">
+                Soluciones
+            </button>
+        </div>
         <!-- CONTENIDO FAQS SINCRONIZADO -->
         <div class="v8-wire-faq-list">
             <script src="../js/faq-content.js"></script>
@@ -103,11 +125,5 @@
     </div>
 </section>
 
-<!-- INICIO Bloqueo botón derecho  -->
-
-<!-- FIN Bloqueo botón derecho -->
-
-<script defer src="../js/cookies-config.js"></script>
-<script defer src="../js/cookies.js"></script>
 </body>
 </html>

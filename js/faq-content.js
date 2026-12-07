@@ -213,7 +213,7 @@
                 </summary>
                 <div class="v8-wire-faq-answer">
                     <p>
-                        <strong>No es posible.</strong><br>
+                        <strong>No, por ley y seguridad no es posible.</strong><br>
                         <br>
                         Cada firma electrónica es personal e intransferible, ya que está vinculada directamente a la identidad del titular.<br>
                         Sin embargo, puedes enviar documentos a terceros para que ellos los firmen digitalmente desde nuestra plataforma, lo que facilita acuerdos rápidos y seguros sin importar la distancia.<br>
