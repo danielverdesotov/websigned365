@@ -4,11 +4,9 @@
     'use strict';
     const list = document.querySelector('.v8-wire-faq-list');
     if (!list) return;
-    list.innerHTML = `
+    list.insertAdjacentHTML('beforeend', `
 <details data-v8-faq-category="Cuenta" data-v8-faq-item="">
-                <summary>
-                    ¿Cómo puedo crear una cuenta en SIGNED365?
-                </summary>
+                <summary><h3>¿Cómo puedo crear una cuenta en SIGNED365?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
                         Puedes registrarte desde el botón «Prueba SIGNED365».<br>
@@ -17,9 +15,7 @@
                 </div>
             </details>
 <details data-v8-faq-category="Cuenta" data-v8-faq-item="">
-                <summary>
-                    ¿Qué hago si olvidé mi contraseña?
-                </summary>
+                <summary><h3>¿Qué hago si olvidé mi contraseña?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
                         En la pantalla de inicio de sesión selecciona «Recuperar contraseña» y sigue el procedimiento disponible.
@@ -27,9 +23,7 @@
                 </div>
             </details>
 <details data-v8-faq-category="Cuenta" data-v8-faq-item="">
-                <summary>
-                    ¿Puedo acceder desde mi celular?
-                </summary>
+                <summary><h3>¿Puedo acceder desde mi celular?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
                         Puedes acceder a las funciones disponibles desde un navegador compatible en tu dispositivo móvil.
@@ -37,9 +31,7 @@
                 </div>
             </details>
 <details data-v8-faq-category="Firma electrónica" data-v8-faq-item="">
-                <summary>
-                    ¿Qué necesito para firmar un documento PDF?
-                </summary>
+                <summary><h3>¿Qué necesito para firmar un documento PDF?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
                         Necesitas contar con una firma electrónica válida y tener preparado el documento PDF que deseas firmar.
@@ -47,9 +39,7 @@
                 </div>
             </details>
 <details data-v8-faq-category="Firma electrónica" data-v8-faq-item="">
-                <summary>
-                    ¿Puedo firmar varios documentos?
-                </summary>
+                <summary><h3>¿Puedo firmar varios documentos?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
                         SIGNED365 ofrece herramientas de firma y gestión de documentos.<br>
@@ -58,9 +48,7 @@
                 </div>
             </details>
 <details data-v8-faq-category="Firma electrónica" data-v8-faq-item="">
-                <summary>
-                    ¿Cómo compruebo que un documento está firmado?
-                </summary>
+                <summary><h3>¿Cómo compruebo que un documento está firmado?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
                         Utiliza la función de verificación de documentos y revisa la información de la firma que muestra la plataforma.
@@ -68,9 +56,7 @@
                 </div>
             </details>
 <details data-v8-faq-category="Facturación" data-v8-faq-item="">
-                <summary>
-                    ¿Qué necesito para comenzar a emitir facturas?
-                </summary>
+                <summary><h3>¿Qué necesito para comenzar a emitir facturas?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
                         Debes contar con la información tributaria correspondiente y configurar los datos requeridos para la emisión de comprobantes electrónicos.
@@ -78,9 +64,7 @@
                 </div>
             </details>
 <details data-v8-faq-category="Facturación" data-v8-faq-item="">
-                <summary>
-                    ¿Dónde consulto mis comprobantes emitidos?
-                </summary>
+                <summary><h3>¿Dónde consulto mis comprobantes emitidos?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
                         Ingresa a tu cuenta y busca el historial de comprobantes electrónicos para revisar los registros disponibles.
@@ -88,9 +72,7 @@
                 </div>
             </details>
 <details data-v8-faq-category="Facturación" data-v8-faq-item="">
-                <summary>
-                    ¿Puedo administrar mis clientes?
-                </summary>
+                <summary><h3>¿Puedo administrar mis clientes?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>La plataforma contempla funciones de gestión de clientes para facilitar la emisión de comprobantes.
 
@@ -98,9 +80,7 @@
                 </div>
             </details>
 <details data-v8-faq-category="Planes y pagos" data-v8-faq-item="">
-                <summary>
-                    ¿Dónde puedo revisar los planes disponibles?
-                </summary>
+                <summary><h3>¿Dónde puedo revisar los planes disponibles?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
                         Consulta la sección «Planes» de la página principal para conocer las opciones publicadas y sus condiciones.
@@ -108,9 +88,7 @@
                 </div>
             </details>
 <details data-v8-faq-category="Planes y pagos" data-v8-faq-item="">
-                <summary>
-                    ¿Cómo solicito ayuda con un pago?
-                </summary>
+                <summary><h3>¿Cómo solicito ayuda con un pago?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
                         Puedes comunicarte con Soporte para consultar el estado de tu solicitud o pedir asistencia.
@@ -118,9 +96,7 @@
                 </div>
             </details>
 <details data-v8-faq-category="Soluciones" data-v8-faq-item="">
-                <summary>
-                    ¿Qué herramientas incluye SIGNED365?
-                </summary>
+                <summary><h3>¿Qué herramientas incluye SIGNED365?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
                         La plataforma reúne funciones para firmar documentos, gestionar archivos PDF y emitir comprobantes electrónicos.
@@ -128,9 +104,7 @@
                 </div>
             </details>
 <details data-v8-faq-category="Soluciones" data-v8-faq-item="">
-                <summary>
-                    ¿Dónde encuentro guías de uso?
-                </summary>
+                <summary><h3>¿Dónde encuentro guías de uso?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
                         En la sección Recursos puedes consultar artículos y guías sobre las principales funciones de la plataforma.
@@ -138,9 +112,7 @@
                 </div>
             </details>
 <details data-v8-faq-category="Firma electrónica" data-v8-faq-item="">
-                <summary>
-                    Requisitos para obtener mi firma electrónica con SIGNED365
-                </summary>
+                <summary><h3>¿Cuáles son los requisitos para obtener mi firma electrónica?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>Nuestro equipo te acompaña en todo el proceso de obtención de tu firma electrónica de forma rápida y sencilla.<br>
                         Te asesoramos paso a paso para que puedas comenzar a firmar documentos sin complicaciones.</p>
@@ -157,9 +129,7 @@
                 </div>
             </details>
 <details data-v8-faq-category="Firma electrónica" data-v8-faq-item="">
-                <summary>
-                    ¿Cómo obtengo la firma electrónica para Representante Legal con SIGNED365?
-                </summary>
+                <summary><h3>¿Qué documentos necesita un representante legal para solicitar su firma?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>Nuestro equipo te acompaña en todo el proceso de obtención de tu firma electrónica de forma rápida y sencilla.</p>
                     <br>
@@ -179,9 +149,7 @@
                 </div>
             </details>
 <details data-v8-faq-category="Firma electrónica" data-v8-faq-item="">
-                <summary>
-                    Requisito especial para mayores de 65 años
-                </summary>
+                <summary><h3>Requisito especial para mayores de 65 años</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
                         Si tienes 65 años o más, necesitamos un paso adicional para validar tu identidad.<br>Por favor, graba un video breve leyendo el siguiente texto y envíalo al asesor que te está acompañando en el proceso.
@@ -193,32 +161,36 @@
                 </div>
             </details>
 <details data-v8-faq-category="Firma electrónica" data-v8-faq-item="">
-                <summary>
-                    ¿Es la firma digital igual que la firma electrónica?
-                </summary>
+                <summary><h3>¿Es la firma digital igual que la firma electrónica?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
-                        <strong>No exactamente.</strong><br>
-                        <br>
-                        La firma electrónica es un término general que incluye varios tipos de firmas en medios digitales.<br>
-                        La firma digital, en cambio, se basa en un certificado emitido por una entidad acreditada y ofrece el nivel más alto de seguridad y validez legal.<br> 
-                        <br>
-                        Con SIGNED365 obtendrás firmas electrónicas avanzadas que cumplen con la normativa ecuatoriana y son plenamente reconocidas por las autoridades.<br>
+                        En Ecuador, «firma electrónica» es el término que encontrarás en trámites y facturación. La firma digital utiliza un certificado para identificar a quien firma y permite verificar si el documento se modificó después de la firma.
                     </p>
                     </div>
             </details>
 <details data-v8-faq-category="Firma electrónica" data-v8-faq-item="">
-                <summary>
-                    ¿Puedo firmar documentos de otras personas?
-                </summary>
+                <summary><h3>¿Puedo pedir a otra persona que firme mi documento?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
-                        <strong>No, por ley y seguridad no es posible.</strong><br>
-                        <br>
-                        Cada firma electrónica es personal e intransferible, ya que está vinculada directamente a la identidad del titular.<br>
-                        Sin embargo, puedes enviar documentos a terceros para que ellos los firmen digitalmente desde nuestra plataforma, lo que facilita acuerdos rápidos y seguros sin importar la distancia.<br>
+                        Sí. Con el gestor multifirma puedes enviar un PDF a clientes, proveedores o integrantes de tu equipo para que lo firmen con su propio certificado. Cada participante conserva sus credenciales.
                     </p>
                 </div>
             </details>
-    `;
+    `);
+
+    // En el centro de ayuda, el marcado incluye las preguntas que se muestran en los filtros.
+    const metadata = document.getElementById('schema-faq');
+    if (metadata) {
+        const graph = JSON.parse(metadata.textContent);
+        const page = graph['@graph'].find(entity => entity['@type'] === 'FAQPage');
+        page.mainEntity = Array.from(list.querySelectorAll('details'), item => ({
+            '@type': 'Question',
+            name: item.querySelector('summary').textContent.trim(),
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.querySelector('.v8-wire-faq-answer').innerHTML.trim()
+            }
+        }));
+        metadata.textContent = JSON.stringify(graph);
+    }
 })();

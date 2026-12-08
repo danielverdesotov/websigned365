@@ -14,7 +14,7 @@
     /* ========================================================
        01. IDENTIFICACIÓN DE ENLACES PENDIENTES
        Selecciona los enlaces que todavía no tienen un destino
-       definitivo dentro del sitio web.
+       definitivo dentro del sitio web, presentes y futuros.
        ======================================================== */
 
     document.querySelectorAll(
@@ -59,7 +59,7 @@
                 /* 04.1. Texto del mensaje informativo */
 
                 t.textContent =
-                    'Este enlace está pendiente de configuración por el desarrollador DAV2.';
+                    'Este enlace está pendiente de configuración muy pronto lo tendrás disponible. by DAV2.';
 
 
                 /* 04.2. Mostrar la notificación */

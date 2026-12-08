@@ -107,6 +107,7 @@
 .v8-2-blog-tabs button,
 .v8-2-blog-pagination button,
 .v8-2-blog-share button,
+.v8-2-blog-share a,
 .v8-2-blog-tag {
     border: 1px solid var(--blog-border);
     background: var(--blog-card);
@@ -146,6 +147,7 @@
     background: var(--blog-card);
     min-width: 0;
 }
+.v8-2-blog-card[hidden] { display: none; }
 .v8-2-blog-card-body {
     display: flex;
     flex: 1;

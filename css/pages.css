@@ -954,6 +954,7 @@
 .v8-wire-faq-list{max-width:1050px;margin:auto;display:grid;gap:10px}
 .v8-wire-faq-list details{background:var(--card,#fff);border:1px solid #d4e0ed;border-radius:12px;padding:0 20px}
 .v8-wire-faq-list summary{cursor:pointer;padding:18px 4px;font-weight:650;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.v8-wire-faq-list summary h3 { margin: 0; font: inherit; color: inherit; }
 .v8-wire-faq-list summary::-webkit-details-marker{display:none}.v8-wire-faq-list summary:after{content:'+';font-size:1.3rem;color:#0074b9}
 .v8-wire-faq-list details[open] summary:after{content:'−'}
 .v8-wire-faq-answer{border-top:1px solid #d4e0ed;padding:15px 4px 20px}.v8-wire-faq-answer p{margin:0;line-height:1.7}
