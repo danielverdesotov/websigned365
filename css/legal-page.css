@@ -1,0 +1,87 @@
+/* SIGNED365 · V10-1 | Información legal. */
+
+/* 01. Portada según tema. */
+.legal-page-hero {
+    background-color: #f3f7fc;
+    background-image: url('../assets/motivo_b.png');
+    background-repeat: repeat;
+    background-size: 200px 200px;
+}
+
+:root.dark .legal-page-hero {
+    background-color: #101827;
+    background-image: url('../assets/motivo_a.jfif');
+}
+
+:root.dark .legal-page-hero h1 { color: #fff; }
+:root.dark .legal-page-hero p { color: #d4e1ef; }
+
+/* 02. Categorías y contenido. */
+.legal-page .v8-wire-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.legal-page-panel {
+    padding: clamp(18px, 4vw, 36px);
+    border: 1px solid #dce6ef;
+    border-radius: 16px;
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+
+.legal-page-panel h2 { margin-bottom: 16px; }
+.legal-page-panel p { line-height: 1.75; }
+.legal-page-date { margin-top: 20px; }
+
+:root.dark .legal-page-panel {
+    background: #1b283d;
+    border-color: #38516e;
+    color: #d4e1ef;
+}
+
+:root.dark .legal-page-panel h2 { color: #fff; }
+
+/* 03. Enlaces a documentos. */
+.legal-page-panel .legal-more-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 10px 24px;
+    background-color: #0074b9;
+    color: #ffffff;
+    border: 1px solid #0074b9;
+    border-radius: 8px;
+    font-family: var(--font-body, Arial, sans-serif);
+    font-size: .90rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+
+.legal-page-panel .legal-more-button:hover,
+.legal-page-panel .legal-more-button:focus-visible {
+    background-color: #004470;
+    border-color: #004470;
+    color: #ffffff;
+}
+
+.legal-page-panel .legal-more-button:focus-visible {
+    outline: 2px solid #0074b9;
+    outline-offset: 3px;
+}
+
+:root.dark .legal-page-panel .legal-more-button:hover,
+:root.dark .legal-page-panel .legal-more-button:focus-visible {
+    border-color: #79d5ff;
+    color: #ffffff;
+}
+
+:root.dark .legal-page-panel .legal-more-button:focus-visible {
+    outline-color: #79d5ff;
+}

@@ -69,6 +69,7 @@
             <a href="https://form.jotform.com/signed365/soporte" rel="noopener" target="_blank">
                 Crear ticket
             </a>
+            <a href="pginter/terminos.html">Términos y políticas</a>
             <!-- Modal Legal   -->
             <button aria-controls="legal-modal" aria-haspopup="dialog" class="footer-legal-trigger" id="legal-open" type="button">
                 <span aria-hidden="true">
