@@ -13,7 +13,7 @@ window.SIGNED365_ANNOUNCEMENT_CONFIG = {
        local-cover   = imagen; al pulsar, reproduce MP4.
        Cambiar únicamente mode; conservar los demás bloques.
     */
-    enabled: true, /* Prender/Apagar ANUNCIO */
+    enabled: false, /* Prender/Apagar ANUNCIO */
     mode: 'youtube-cover',
 
     /* 02. TEXTOS */
