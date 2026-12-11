@@ -13,19 +13,19 @@ window.SIGNED365_ANNOUNCEMENT_CONFIG = {
        local-cover   = imagen; al pulsar, reproduce MP4.
        Cambiar únicamente mode; conservar los demás bloques.
     */
-    enabled: false, /* Prender/Apagar ANUNCIO */
-    mode: 'youtube-cover',
+    enabled: true, /* Prender/Apagar ANUNCIO */
+    mode: 'image',
 
     /* 02. TEXTOS */
     title: 'Información importante',
     kicker: 'SIGNED365 TE INFORMA',
-    note: '.:: Verlo en YouTube ::.',
+    note: '.:: Ir al registro directo ::.',
     playLabel: 'Ir al Streaming',
     /* Enlace de la nota inferior; usar '' para mostrar solo texto. */
-    noteUrl: 'https://www.youtube.com/live/3SAsidDqey4',
+    noteUrl: 'https://app.signed365.com/registro',
 
     /* 03. IMAGEN | Ruta relativa a la raíz del sitio */
-    image: 'assets/popup/streaming365-b.png',
+    image: 'assets/popup/anuncio-sri.jpeg',
     imageAlt: 'Anuncio importante de SIGNED365',
 
     /* 04. YOUTUBE | Copiar solo el atributo src del iframe.
@@ -49,7 +49,7 @@ window.SIGNED365_ANNOUNCEMENT_CONFIG = {
     },
 
     /* 06. ENLACE EXTERNO | Usado en modalidad image */
-    url: 'https://www.youtube.com/live/3SAsidDqey4',
+    url: 'https://app.signed365.com/login',
     openNewTab: true,
 
     /* 07. APERTURA Y CAMPAÑA
