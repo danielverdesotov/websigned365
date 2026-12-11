@@ -35,6 +35,15 @@
             <a href="index.html#planes">
                 Planes
             </a>
+            <p>
+                <h3>
+                    Enlaces Directos
+                </h3>
+                <a href="https://heypilas.signed365.com/app_Login/" target="_blank">Ir a E.V.A.</a>
+                <a href="https://drive.corporaciondfl.com/index.php/s/GmockEHA2d7c294/download/app365.apk" target="_blank">Descargar APP365 🤖</a>
+                <a href="https://heypilas.signed365.com/365consultas/" target="_blank">Consulta de solicitudes</a>
+                <a href="https://heypilas.signed365.com/api_progs_generic/reporte_tarjetas365.php" target="_blank">Consulta de tarjetas365</a>
+            </p>
         </div>
         <div>
             <h3>
