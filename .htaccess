@@ -1,0 +1,13 @@
+# SIGNED365 V10-3 | Apache / LiteSpeed
+# Revalidar HTML y configuración; no modificar rangos ni caché de videos.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|htm)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+    <Files "announcement-config.js">
+        Header set Cache-Control "no-store, max-age=0"
+    </Files>
+</IfModule>

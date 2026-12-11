@@ -16,6 +16,17 @@ window.SIGNED365_ANNOUNCEMENT_CONFIG = {
     enabled: true, /* Prender/Apagar ANUNCIO */
     mode: 'image',
 
+    /* 01.1. Publicación (hora Ecuador continental, UTC-05:00).
+       permanent: inmediata hasta deshabilitar.
+       scheduled: inicio inclusivo y fin exclusivo.
+       Formato: AAAA-MM-DDTHH:mm:ss (sin zona horaria) 2026-12-23T19:00:00.
+    */
+    publication: {
+        mode: 'scheduled',
+        start: '2026-12-11T17:45:00',
+        end: '2026-12-14T00:00:00'
+    },
+
     /* 02. TEXTOS */
     title: 'Información importante',
     kicker: 'SIGNED365 TE INFORMA',
@@ -60,7 +71,7 @@ window.SIGNED365_ANNOUNCEMENT_CONFIG = {
     */
     autoOpen: true,
     delay: 5000,
-    campaignId: 'streaming-2026-12-09',
+    campaignId: 'anuncio-sri-v10-3',
     showBell: true,
 
     /* ========================================================

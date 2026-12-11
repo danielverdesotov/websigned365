@@ -1,0 +1,43 @@
+/* SIGNED365 V10-3 | Compartir recursos */
+article[id^="guia-"] { scroll-margin-top: 110px; }
+.resource-share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid currentColor;
+    font-size: .85rem;
+}
+.resource-share a, .resource-share button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid #0074b9;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.resource-share svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.resource-share .resource-whatsapp svg { color: #169c53; }
+.resource-share a:hover, .resource-share button:hover {
+    background: #004470;
+    color: white;
+}
+.resource-share :focus-visible { outline: 3px solid #40b9ee; outline-offset: 2px; }
+.resource-share-status { flex-basis: 100%; }
+.resource-share-status:empty { display: none; }

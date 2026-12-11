@@ -564,3 +564,22 @@ body:not(:has(.announcement.is-open)) .floating .announcement-bell {
 /* ============================================================
    FIN | SIGNED365 V8-3.2
    ============================================================ */
+
+/* 18. V10-3 | Indicador de anuncio pendiente */
+.announcement-bell { position: relative; overflow: visible !important; }
+.announcement-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 21px;
+    height: 21px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #c72539;
+    color: #fff;
+    font: 700 12px/1 Arial, sans-serif;
+    pointer-events: none;
+}
+.announcement-badge[hidden] { display: none !important; }

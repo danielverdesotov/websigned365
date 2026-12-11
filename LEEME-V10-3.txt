@@ -1,0 +1,13 @@
+SIGNED365 EVOLUTION V10-3
+01. Publicación: respaldar el sitio y copiar los archivos del ZIP parcial respetando rutas. No borrar assets/vid.
+Si existe .htaccess en producción, integrar las reglas del archivo entregado, no reemplazar reglas existentes.
+Apache/LiteSpeed con mod_headers: HTML y CSS/JS se revalidan; configuración de anuncios no se almacena.
+En CDN o Nginx aplicar reglas equivalentes y purgar caché anterior una vez. No alterar caché ni rangos HTTP de videos.
+Para futuras ediciones CSS/JS actualizar el parámetro v de sus referencias HTML; las cabeceras también permiten revalidación.
+02. Recursos: ocho tarjetas con enlaces permanentes #guia-...; conservar id al cambiar data-video-src.
+03. Anuncios: editar js/announcement-config.js. enabled false desactiva. publication.mode permanent o scheduled.
+Ejemplo scheduled: start: '2026-12-15T08:00:00', end: '2026-12-20T23:59:00'.
+Fechas de Ecuador continental UTC-5; inicio inclusivo, fin exclusivo. Cambiar campaignId para cada nuevo anuncio.
+La hora depende del reloj del dispositivo. La configuración se consulta cada 30 segundos en pestañas visibles.
+La apertura marca visto en el navegador; autoOpen y delay conservan su función. Sin base de datos.
+04. Pruebas pendientes en hosting y navegadores: cabeceras HTTP, CDN, reproducción MP4/YouTube, compartir, vigencia y temas.
