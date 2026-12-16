@@ -31,7 +31,7 @@
                         <span class="announcement-kicker"></span>
                         <h2 id="announcement-title"></h2>
                     </div>
-                    <button class="announcement-close" id="announcement-close" type="button" aria-label="Cerrar anuncio">×</button>
+                    <button class="announcement-close" id="announcement-close" data-dv-id="el_279" data-dv-section="anuncio" type="button" aria-label="Cerrar anuncio">×</button>
                 </div>
                 <div class="announcement-content">
                     <div class="announcement-stage"></div>
@@ -98,6 +98,8 @@
             const element = document.createElement('button');
             element.type = 'button';
             element.className = 'announcement-media-button';
+            element.dataset.dvId = "el_280";
+            element.dataset.dvSection = "anuncio";
             element.textContent = label;
             element.addEventListener('click', callback);
             parent.append(element);
@@ -253,6 +255,8 @@
             if (mode === 'image') {
                 const link = document.createElement('a');
                 link.className = 'announcement-link';
+            link.dataset.dvId = "el_281";
+            link.dataset.dvSection = "anuncio";
                 const url = new URL(config.url, siteRoot);
                 if (['http:', 'https:'].includes(url.protocol)) link.href = url.href;
                 if (config.openNewTab) {

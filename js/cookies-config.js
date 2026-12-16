@@ -1,7 +1,7 @@
 /* SIGNED365 · Configuración central del consentimiento.
    Editar este archivo para cambiar textos y categorías en todas las páginas. */
 window.SIGNED365_COOKIES_CONFIG = {
-    version: '2026-11-26-2',
+    version: '2026-12-16-v10-4',
     delayMs: 3000,
     storageKey: 'signed365_cookie_consent',
     heading: 'Tus preferencias de privacidad',
@@ -20,7 +20,7 @@ window.SIGNED365_COOKIES_CONFIG = {
         {
             id: 'analytics',
             title: 'Analítica y rendimiento',
-            description: 'Ayudan a conocer cómo se utiliza el sitio para detectar errores y mejorar su funcionamiento. Incluye Microsoft Clarity cuando autorizas esta categoría.',
+            description: 'Ayudan a conocer cómo se utiliza el sitio para detectar errores y mejorar su funcionamiento. Incluye Microsoft Clarity y AnalyticsDv. AnalyticsDv registra páginas, clics, tipo de pantalla y país cuando está disponible. Usa un identificador de navegador de hasta 90 días y una sesión por pestaña con 30 minutos de inactividad.',
             required: false,
             defaultEnabled: false
         },
@@ -34,6 +34,7 @@ window.SIGNED365_COOKIES_CONFIG = {
     ],
     /* Scripts opcionales: se ejecutan únicamente tras consentimiento. */
     onConsent: function (preferences) {
+        window.Signed365DvConsent?.(preferences.analytics === true);
         /* 02. Revocar o conceder consentimiento al servicio ya cargado. */
         if (window.__signed365ClarityLoaded && typeof window.clarity === 'function') {
             window.clarity('consentv2', {
@@ -58,3 +59,4 @@ window.SIGNED365_COOKIES_CONFIG = {
         }
     }
 };
+

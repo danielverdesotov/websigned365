@@ -26,13 +26,13 @@
             <h3>
                 Soluciones
             </h3>
-            <a href="pginter/facturacion-electronica.html">
+            <a href="pginter/facturacion-electronica.html" data-dv-id="el_271" data-dv-section="footer">
                 Facturación
             </a>
-            <a href="index.html#firma">
+            <a href="index.html#firma" data-dv-id="el_272" data-dv-section="footer">
                 Firma electrónica
             </a>
-            <a href="index.html#planes">
+            <a href="index.html#planes" data-dv-id="el_273" data-dv-section="footer">
                 Planes
             </a>
             <p>
@@ -49,7 +49,7 @@
             <h3>
                 Recursos
             </h3>
-            <a href="manualsig365/index.html" target="_blank" rel="noopener">
+            <a href="manualsig365/index.html" target="_blank" rel="noopener" data-dv-id="el_274" data-dv-section="footer">
                 Instructivo digital
             </a>
             <a href="index.html#funciona">
@@ -72,13 +72,13 @@
             <a href="https://www.corporaciondfl.com/es/sugerencias_quejas.html#sugerencias" id="ejercicioderechos" target="_blank" rel="noopener">
                 Ejercicio de derechos
             </a>
-            <a href="https://wa.me/593997367365?text=Hola%2C%20necesito%20chat%20con%20un%20asesor%20de%20SIGNED365,%20escribo%20desde%20la%20web." target="_blank" rel="noopener">
+            <a href="https://wa.me/593997367365?text=Hola%2C%20necesito%20chat%20con%20un%20asesor%20de%20SIGNED365,%20escribo%20desde%20la%20web." target="_blank" rel="noopener" data-dv-id="el_275" data-dv-section="footer">
                 Chat con asesor
             </a>
             <a href="https://form.jotform.com/signed365/soporte" rel="noopener" target="_blank">
                 Crear ticket
             </a>
-            <a href="pginter/terminos.html">Términos y políticas</a>
+            <a href="pginter/terminos.html" data-dv-id="el_276" data-dv-section="footer">Términos y políticas</a>
             <!-- Modal Legal   -->
             <button aria-controls="legal-modal" aria-haspopup="dialog" class="footer-legal-trigger" id="legal-open" type="button">
                 <span aria-hidden="true">

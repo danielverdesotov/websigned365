@@ -13,11 +13,11 @@
         group.className = 'resource-share';
         group.innerHTML = `
             <span>Compartir:</span>
-            <a class="resource-whatsapp" target="_blank" rel="noopener noreferrer">
+            <a class="resource-whatsapp" data-dv-id="el_277" data-dv-section="contenido" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-12 7l-4 1 1-4a8 8 0 1 1 15-4Z"/><path d="M9 8c-2 2 3 7 5 6l1-2-2-1-1 1-2-2 1-1-1-2Z"/></svg>
                 WhatsApp
             </a>
-            <button type="button">
+            <button type="button" data-dv-id="el_278" data-dv-section="contenido">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg>
                 Copiar enlace
             </button>
