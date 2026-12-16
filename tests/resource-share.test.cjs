@@ -1,0 +1,7 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const cards=['guia-recorrido-plataforma','migrar-firma-electronica','agregar-logotipo','sin-video'].map(id=>({id,groups:[],matches:()=>true,querySelector(s){if(s==='[data-video-src]')return id!=='sin-video'?{}:null;if(s==='.resource-share')return this.groups[0];return {textContent:id};},append(g){this.groups.push(g)},scrollIntoView(){this.scrolled=true}}));
+const document={readyState:'complete',querySelectorAll:s=>{assert.equal(s,'article[id]');return cards},getElementById:id=>cards.find(c=>c.id===id),createElement(){const a={},button={addEventListener(){}},status={};return {querySelector:s=>s==='a'?a:s==='button'?button:status}}};
+const ctx={document,URL,location:{href:'https://signed365.com/pginter/recursos.html?private=1#agregar-logotipo',hash:'#agregar-logotipo'},window:{addEventListener(){}}};
+const code=fs.readFileSync(__dirname+'/../js/resource-share.js','utf8');vm.runInNewContext(code,ctx);vm.runInNewContext(code,ctx);
+for(const c of cards.slice(0,3)){assert.equal(c.groups.length,1);const g=c.groups[0];assert(g.innerHTML.includes('el_277'));assert(g.innerHTML.includes('el_278'));assert(decodeURIComponent(g.querySelector('a').href).includes('#'+c.id));assert(!g.querySelector('a').href.includes('private'));}
+assert.equal(cards[3].groups.length,0);assert(cards[2].scrolled);console.log('OK: compartir tres tarjetas, enlaces directos, sin duplicados ni parámetros privados.');

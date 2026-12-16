@@ -1,4 +1,4 @@
-/* AnalyticsDv V10-4.2 | Seguimiento independiente y consentimiento.
+/* AnalyticsDv V10-4.3 | Seguimiento independiente y consentimiento.
    Nunca transmite URL, texto de controles, formularios ni datos de contacto. */
 (() => {
     'use strict';
@@ -30,12 +30,13 @@
     const actions = new Set(['vista','abrir_pagina','ver_planes','ir_a_firma','registro','abrir_app','whatsapp','solicitar_certificado','compartir_recurso','intento_video','reproduccion_video','abrir_faq','interaccion_anuncio','abrir_anuncio','cerrar_anuncio','descargar_recurso','solicitar_demo']);
     const pageCodes = new Set(Object.values({...cfg.pages, ...cfg.extraPages}));
     const elementPattern = /^(?:btn_demo_principal|el_(?:00[1-9]|0[1-9][0-9]|[12][0-9]{2}|300))$/;
-    function dimensions(type, label, element) {
+    function dimensions(type, label, element, navigation = false) {
         if (!pageCodes.has(page)) return null;
-        const action = type === 'view' ? 'vista' : label.startsWith('abrir_') && pageCodes.has(label.slice(6)) ? 'abrir_pagina' : label;
+        const action = type === 'view' ? 'vista' : navigation && label.startsWith('abrir_') && pageCodes.has(label.slice(6)) ? 'abrir_pagina' : label;
         if (!actions.has(action)) return null;
         let category = 'comercial';
-        if (action === 'vista' || action === 'abrir_pagina') category = page.startsWith('manual-') ? 'instructivo' : 'navegacion';
+        if (action === 'abrir_pagina') category = 'navegacion';
+        else if (action === 'vista') category = page.startsWith('manual-') ? 'instructivo' : 'navegacion';
         else if (['intento_video','reproduccion_video'].includes(action)) category = 'video';
         else if (['compartir_recurso','descargar_recurso'].includes(action)) category = 'recurso';
         else if (action.includes('anuncio')) category = 'anuncio';
@@ -52,12 +53,12 @@
         }
         return result;
     }
-    async function send(type, label, extended = false, element = null) {
+    async function send(type, label, extended = false, element = null, navigation = false) {
         if (!active || !cfg.transportEnabled || (extended && !cfg.extendedEnabled) ||
             (extraPage && !cfg.extraViewsEnabled) ||
             !['view', 'click'].includes(type) || !labelPattern.test(label)) return;
         const now = Date.now();
-        const meta = cfg.extendedEnabled ? dimensions(type, label, element) : {};
+        const meta = cfg.extendedEnabled ? dimensions(type, label, element, navigation) : {};
         if (!meta) return;
         const signature = type + ':' + label + ':' + (meta.element_id || '');
         if (element) {
@@ -88,7 +89,7 @@
         const el = event.target.closest?.('a[href], button, summary');
         if (!el) return;
         // La identidad del elemento solo se usa localmente para deduplicar.
-        let label, extended = false;
+        let label, extended = false, navigation = false;
         if (el.matches('.resource-share button, .resource-whatsapp') || (el.matches('a[href]') && el.closest('.article-share'))) {
             label = 'compartir_recurso'; extended = true;
         } else if (el.matches('.video-play-button')) {
@@ -107,8 +108,10 @@
             } else if (url.origin === location.origin) {
                 if (url.hash === '#planes') label = 'ver_planes';
                 else if (url.hash === '#firma') label = 'ir_a_firma';
-                else if (cfg.pages[url.pathname]) label = 'abrir_' + cfg.pages[url.pathname];
-                else if (cfg.extraPages[url.pathname]) { label = 'abrir_' + cfg.extraPages[url.pathname]; extended = true; }
+                else if (cfg.pages[url.pathname]) {
+                    label = 'abrir_' + cfg.pages[url.pathname]; navigation = true;
+                }
+                else if (cfg.extraPages[url.pathname]) { label = 'abrir_' + cfg.extraPages[url.pathname]; extended = true; navigation = true; }
             } else if (url.hostname === 'app.signed365.com') {
                 label = url.pathname === '/registro' ? 'registro' : 'abrir_app';
             } else if (url.hostname === 'wa.me') {
@@ -118,7 +121,7 @@
                 label = 'solicitar_certificado';
             }
         }
-        if (label) send('click', label, extended, el);
+        if (label) send('click', label, extended, el, navigation);
     }
 
     function onPlaying(event) {

@@ -1,10 +1,10 @@
-/* SIGNED365 V10-3 | Compartir guías individuales */
+/* SIGNED365 V10-4.3 | Compartir guías individuales */
 (() => {
     'use strict';
 
     // 01. Generar controles a partir de cada tarjeta existente.
-    document.querySelectorAll('article[id^="guia-"]').forEach(card => {
-        if (!card.querySelector('[data-video-src]')) return;
+    document.querySelectorAll('article[id]').forEach(card => {
+        if (!card.querySelector('[data-video-src]') || card.querySelector('.resource-share')) return;
         const title = card.querySelector('h2, h3')?.textContent.trim() || 'Guía SIGNED365';
         const url = new URL(location.href);
         url.search = '';
@@ -38,9 +38,9 @@
     // 02. Enlace directo: ubicar la guía sin iniciar el video.
     function revealGuide() {
         const id = location.hash.slice(1);
-        if (!id.startsWith('guia-')) return;
+        if (!id) return;
         const card = document.getElementById(id);
-        if (!card) return;
+        if (!card?.matches('article[id]') || !card.querySelector('[data-video-src]')) return;
         card.scrollIntoView({ block: 'start' });
     }
     window.addEventListener('hashchange', revealGuide);

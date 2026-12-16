@@ -19,7 +19,8 @@ function setup(enabled,extended=false,path='/',origin='https://signed365.com',fr
  const consent=analytics=>win.SIGNED365_COOKIES_CONFIG.onConsent({analytics});
  const elements=new Map();
  const click=(href,id=href)=>{if(!elements.has(id))elements.set(id,{href,dataset:{dvId:badId || (id==='b'?'el_002':'el_001'),dvSection:'contenido'},matches:s=>s==='a[href]',closest:()=>null,hasAttribute:()=>false});hooks.click?.({isTrusted:true,target:{closest:()=>elements.get(id)}});};
- return {captured,requests,hooks,wh,local,session,consent,click};
+ const faq=(open=false)=>{const detail={open};const el={dataset:{dvId:'el_282',dvSection:'contenido'},matches:s=>s==='summary',closest:s=>s.startsWith('details')?detail:null};hooks.click?.({isTrusted:true,target:{closest:()=>el}});};
+ return {captured,requests,hooks,wh,local,session,consent,click,faq};
 }
 let x=setup(false);x.consent(true);assert.equal(x.captured.length,0);assert.equal(x.local.size,0);
 x=setup(true);x.consent(false);assert.equal(x.captured.length,0);x.consent(true);x.consent(true);
@@ -57,3 +58,9 @@ console.log('OK: contrato ampliado, catálogo de acciones, origen, IDs y transpo
 x=setup(true,true,'/','https://signed365.com',false,false,204,null,'el_301');x.consent(true);x.click('https://wa.me/123');assert.equal(x.requests.length,1);
 x=setup(true,false,'/','https://signed365.com',false,false,204,null,null,true);x.consent(true);assert.equal(x.requests.length,0);
 console.log('OK: catálogo inválido y límite de bytes.');
+
+x=setup(true,true,'/pginter/faq.html');x.consent(true);
+x.faq();assert.equal(x.captured.at(-1).label,'abrir_faq');assert.equal(x.captured.at(-1).action,'abrir_faq');assert.equal(x.captured.at(-1).category,'faq');assert.equal(x.captured.at(-1).element_id,'el_282');
+const count=x.captured.length;x.faq(true);assert.equal(x.captured.length,count);
+x.click('https://signed365.com/pginter/faq.html');assert.equal(x.captured.at(-1).label,'abrir_faq');assert.equal(x.captured.at(-1).action,'abrir_pagina');assert.equal(x.captured.at(-1).category,'navegacion');
+console.log('OK: regresión FAQ, apertura individual, cierre excluido y navegación.');
