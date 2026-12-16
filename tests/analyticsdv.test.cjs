@@ -18,9 +18,15 @@ function setup(enabled,extended=false,path='/',origin='https://signed365.com',fr
  }
  const consent=analytics=>win.SIGNED365_COOKIES_CONFIG.onConsent({analytics});
  const elements=new Map();
- const click=(href,id=href)=>{if(!elements.has(id))elements.set(id,{href,dataset:{dvId:badId || (id==='b'?'el_002':'el_001'),dvSection:'contenido'},matches:s=>s==='a[href]',closest:()=>null,hasAttribute:()=>false});hooks.click?.({isTrusted:true,target:{closest:()=>elements.get(id)}});};
- const faq=(open=false)=>{const detail={open};const el={dataset:{dvId:'el_282',dvSection:'contenido'},matches:s=>s==='summary',closest:s=>s.startsWith('details')?detail:null};hooks.click?.({isTrusted:true,target:{closest:()=>el}});};
- return {captured,requests,hooks,wh,local,session,consent,click,faq};
+ const click=(href,id=href,resource=null)=>{if(!elements.has(id))elements.set(id,{href,dataset:{dvId:badId || (id==='b'?'el_002':'el_001'),dvSection:'contenido'},matches:s=>s==='a[href]',closest:s=>s.startsWith('[data-dv-resource-id]')?resource:null,hasAttribute:()=>false});hooks.click?.({isTrusted:true,target:{closest:()=>elements.get(id)}});};
+ const faq=(open=false)=>{const detail={open,dataset:{dvResourceId:'faq_0008',dvResourceType:'faq'}};const el={dataset:{dvId:'el_282',dvSection:'contenido'},matches:s=>s==='summary',closest:s=>s.startsWith('details')||s.startsWith('[data-dv-resource-id]')?detail:null};hooks.click?.({isTrusted:true,target:{closest:()=>el}});};
+ const resourceEvent=(kind, rid, action, id='el_301')=>{
+ const resource={dataset:{dvResourceId:rid,dvResourceType:kind}};
+ const control={dataset:{dvId:id,dvSection:'contenido'},matches:s=>action==='compartir_recurso'?s==='.resource-share button, .resource-whatsapp':s==='.video-play-button',closest:s=>s.startsWith('[data-dv-resource-id]')?resource:null};
+ if(action==='reproduccion_video') hooks.playing?.({target:{tagName:'VIDEO',closest:s=>s==='.video-player'?{querySelector:()=>control}:null}});
+ else hooks.click?.({isTrusted:true,target:{closest:()=>control}});
+ };
+ return {captured,requests,hooks,wh,local,session,consent,click,faq,resourceEvent};
 }
 let x=setup(false);x.consent(true);assert.equal(x.captured.length,0);assert.equal(x.local.size,0);
 x=setup(true);x.consent(false);assert.equal(x.captured.length,0);x.consent(true);x.consent(true);
@@ -55,7 +61,7 @@ x=setup(true,true,'/pginter/como-firmar-un-contrato-entre-varias-personas.html')
 x=setup(false,true);x.consent(true);assert.equal(x.requests.length,0);
 console.log('OK: contrato ampliado, catálogo de acciones, origen, IDs y transporte apagado.');
 
-x=setup(true,true,'/','https://signed365.com',false,false,204,null,'el_301');x.consent(true);x.click('https://wa.me/123');assert.equal(x.requests.length,1);
+x=setup(true,true,'/','https://signed365.com',false,false,204,null,'el_100000');x.consent(true);x.click('https://wa.me/123');assert.equal(x.requests.length,1);
 x=setup(true,false,'/','https://signed365.com',false,false,204,null,null,true);x.consent(true);assert.equal(x.requests.length,0);
 console.log('OK: catálogo inválido y límite de bytes.');
 
@@ -64,3 +70,23 @@ x.faq();assert.equal(x.captured.at(-1).label,'abrir_faq');assert.equal(x.capture
 const count=x.captured.length;x.faq(true);assert.equal(x.captured.length,count);
 x.click('https://signed365.com/pginter/faq.html');assert.equal(x.captured.at(-1).label,'abrir_faq');assert.equal(x.captured.at(-1).action,'abrir_pagina');assert.equal(x.captured.at(-1).category,'navegacion');
 console.log('OK: regresión FAQ, apertura individual, cierre excluido y navegación.');
+
+assert.equal(x.captured.at(-2).resource_id,'faq_0008');
+assert.equal(x.captured.at(-2).resource_type,'faq');
+assert.equal(Object.keys(x.captured.at(-2)).length,15);
+assert.equal(x.captured.at(-1).resource_id,undefined);
+for(const id of ['el_001','el_301','el_99999','el_100000','el_000']){
+ const y=setup(true,true,'/','https://signed365.com',false,false,204,null,id);
+ y.consent(true);y.click('https://wa.me/123');
+ assert.equal(y.captured.length,['el_100000','el_000'].includes(id)?1:2);
+}
+console.log('OK: V3.4, par de recurso FAQ, navegación sin recurso y límites de controles.');
+
+let y=setup(true,true);y.consent(true);
+for(const action of ['intento_video','reproduccion_video','compartir_recurso']) y.resourceEvent('tutorial','tutorial_0003',action);
+assert.equal(y.captured.length,4);
+assert(y.captured.slice(1).every(e=>e.resource_id==='tutorial_0003'&&e.resource_type==='tutorial'));
+y.resourceEvent('invalid','tutorial_0003','compartir_recurso');assert.equal(y.captured.length,4);
+y.resourceEvent('video',undefined,'intento_video');assert.equal(y.captured.length,4);
+y.consent(false);y.resourceEvent('tutorial','tutorial_0003','compartir_recurso');assert.equal(y.captured.length,4);
+console.log('OK: recurso común en intento, reproducción y compartir; par inválido y revocación.');

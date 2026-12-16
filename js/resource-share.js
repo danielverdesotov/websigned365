@@ -1,4 +1,4 @@
-/* SIGNED365 V10-4.3 | Compartir guías individuales */
+/* SIGNED365 V10-4.4 | Compartir guías individuales */
 (() => {
     'use strict';
 
@@ -22,6 +22,9 @@
                 Copiar enlace
             </button>
             <span class="resource-share-status" role="status"></span>`;
+        // Los códigos explícitos se asignan en la tarjeta, nunca por posición.
+        if (card.dataset?.dvShareWhatsapp) group.querySelector('a').dataset.dvId = card.dataset.dvShareWhatsapp;
+        if (card.dataset?.dvShareCopy) group.querySelector('button').dataset.dvId = card.dataset.dvShareCopy;
         group.querySelector('a').href = 'https://wa.me/?text=' + encodeURIComponent(title + '\n' + url.href);
         const status = group.querySelector('[role="status"]');
         group.querySelector('button').addEventListener('click', async () => {

@@ -1,4 +1,4 @@
-/* AnalyticsDv V10-4.3 | Seguimiento independiente y consentimiento.
+/* AnalyticsDv V10-4.4 | Seguimiento independiente y consentimiento.
    Nunca transmite URL, texto de controles, formularios ni datos de contacto. */
 (() => {
     'use strict';
@@ -25,11 +25,11 @@
         try { sessionStorage.removeItem(prefix); } catch (_) {}
     }
 
-    // Contrato V3.2: catálogo cerrado de dimensiones; sin reintentos.
+    // Contrato V3.4: catálogo cerrado de dimensiones; sin reintentos.
     const sections = new Set(['cabecera','footer','anuncio','planes','firma','cta','flotante','hero','contenido','general']);
     const actions = new Set(['vista','abrir_pagina','ver_planes','ir_a_firma','registro','abrir_app','whatsapp','solicitar_certificado','compartir_recurso','intento_video','reproduccion_video','abrir_faq','interaccion_anuncio','abrir_anuncio','cerrar_anuncio','descargar_recurso','solicitar_demo']);
     const pageCodes = new Set(Object.values({...cfg.pages, ...cfg.extraPages}));
-    const elementPattern = /^(?:btn_demo_principal|el_(?:00[1-9]|0[1-9][0-9]|[12][0-9]{2}|300))$/;
+    const elementPattern = /^(?:btn_demo_principal|el_(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,4}))$/;
     function dimensions(type, label, element, navigation = false) {
         if (!pageCodes.has(page)) return null;
         const action = type === 'view' ? 'vista' : navigation && label.startsWith('abrir_') && pageCodes.has(label.slice(6)) ? 'abrir_pagina' : label;
@@ -50,6 +50,16 @@
             if (section !== undefined && !sections.has(section)) return null;
             if (id) result.element_id = id;
             if (section) result.section = section;
+            // El contenido conserva su código en todos sus controles.
+            const resource = element.closest?.('[data-dv-resource-id], [data-dv-resource-type]');
+            if (resource && ['intento_video','reproduccion_video','compartir_recurso','abrir_faq','descargar_recurso'].includes(action)) {
+                const rid = resource.dataset?.dvResourceId;
+                const kind = resource.dataset?.dvResourceType;
+                const types = ['video','faq','tutorial','documento','imagen','enlace','otro'];
+                if (!types.includes(kind) || !new RegExp('^' + kind + '_[0-9]{4,5}$').test(rid || '')) return null;
+                result.resource_id = rid;
+                result.resource_type = kind;
+            }
         }
         return result;
     }
@@ -128,7 +138,7 @@
         const el = event.target;
         if (el.tagName !== 'VIDEO' || played.has(el)) return;
         played.add(el);
-        const control = el.closest?.('.video-player')?.querySelector('.video-play-button') || el;
+        const control = el.closest?.('.video-player')?.querySelector('.video-play-button') || el.closest?.('[data-video-source]') || el;
         send('click', 'reproduccion_video', true, control);
     }
 

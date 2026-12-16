@@ -5,7 +5,7 @@
     const list = document.querySelector('.v8-wire-faq-list');
     if (!list) return;
     list.insertAdjacentHTML('beforeend', `
-<details data-v8-faq-category="Cuenta" data-v8-faq-item="">
+<details data-v8-faq-category="Cuenta" data-v8-faq-item="" data-dv-resource-id="faq_0008" data-dv-resource-type="faq">
                 <summary data-dv-id="el_282" data-dv-section="contenido"><h3>¿Cómo puedo crear una cuenta en SIGNED365?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
@@ -14,7 +14,7 @@
                     </p>
                 </div>
             </details>
-<details data-v8-faq-category="Cuenta" data-v8-faq-item="">
+<details data-v8-faq-category="Cuenta" data-v8-faq-item="" data-dv-resource-id="faq_0009" data-dv-resource-type="faq">
                 <summary data-dv-id="el_283" data-dv-section="contenido"><h3>¿Qué hago si olvidé mi contraseña?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
@@ -22,7 +22,7 @@
                     </p>
                 </div>
             </details>
-<details data-v8-faq-category="Cuenta" data-v8-faq-item="">
+<details data-v8-faq-category="Cuenta" data-v8-faq-item="" data-dv-resource-id="faq_0010" data-dv-resource-type="faq">
                 <summary data-dv-id="el_284" data-dv-section="contenido"><h3>¿Puedo acceder desde mi celular?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
@@ -30,7 +30,7 @@
                     </p>
                 </div>
             </details>
-<details data-v8-faq-category="Firma electrónica" data-v8-faq-item="">
+<details data-v8-faq-category="Firma electrónica" data-v8-faq-item="" data-dv-resource-id="faq_0011" data-dv-resource-type="faq">
                 <summary data-dv-id="el_285" data-dv-section="contenido"><h3>¿Qué necesito para firmar un documento PDF?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
@@ -38,7 +38,7 @@
                     </p>
                 </div>
             </details>
-<details data-v8-faq-category="Firma electrónica" data-v8-faq-item="">
+<details data-v8-faq-category="Firma electrónica" data-v8-faq-item="" data-dv-resource-id="faq_0012" data-dv-resource-type="faq">
                 <summary data-dv-id="el_286" data-dv-section="contenido"><h3>¿Puedo firmar varios documentos?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
@@ -47,7 +47,7 @@
                     </p>
                 </div>
             </details>
-<details data-v8-faq-category="Firma electrónica" data-v8-faq-item="">
+<details data-v8-faq-category="Firma electrónica" data-v8-faq-item="" data-dv-resource-id="faq_0013" data-dv-resource-type="faq">
                 <summary data-dv-id="el_287" data-dv-section="contenido"><h3>¿Cómo compruebo que un documento está firmado?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
@@ -55,7 +55,7 @@
                     </p>
                 </div>
             </details>
-<details data-v8-faq-category="Facturación" data-v8-faq-item="">
+<details data-v8-faq-category="Facturación" data-v8-faq-item="" data-dv-resource-id="faq_0014" data-dv-resource-type="faq">
                 <summary data-dv-id="el_288" data-dv-section="contenido"><h3>¿Qué necesito para comenzar a emitir facturas?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
@@ -63,7 +63,7 @@
                     </p>
                 </div>
             </details>
-<details data-v8-faq-category="Facturación" data-v8-faq-item="">
+<details data-v8-faq-category="Facturación" data-v8-faq-item="" data-dv-resource-id="faq_0015" data-dv-resource-type="faq">
                 <summary data-dv-id="el_289" data-dv-section="contenido"><h3>¿Dónde consulto mis comprobantes emitidos?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
@@ -71,7 +71,7 @@
                     </p>
                 </div>
             </details>
-<details data-v8-faq-category="Facturación" data-v8-faq-item="">
+<details data-v8-faq-category="Facturación" data-v8-faq-item="" data-dv-resource-id="faq_0016" data-dv-resource-type="faq">
                 <summary data-dv-id="el_290" data-dv-section="contenido"><h3>¿Puedo administrar mis clientes?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>La plataforma contempla funciones de gestión de clientes para facilitar la emisión de comprobantes.
@@ -79,7 +79,7 @@
                     </p>
                 </div>
             </details>
-<details data-v8-faq-category="Planes y pagos" data-v8-faq-item="">
+<details data-v8-faq-category="Planes y pagos" data-v8-faq-item="" data-dv-resource-id="faq_0017" data-dv-resource-type="faq">
                 <summary data-dv-id="el_291" data-dv-section="contenido"><h3>¿Dónde puedo revisar los planes disponibles?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
@@ -87,7 +87,7 @@
                     </p>
                 </div>
             </details>
-<details data-v8-faq-category="Planes y pagos" data-v8-faq-item="">
+<details data-v8-faq-category="Planes y pagos" data-v8-faq-item="" data-dv-resource-id="faq_0018" data-dv-resource-type="faq">
                 <summary data-dv-id="el_292" data-dv-section="contenido"><h3>¿Cómo solicito ayuda con un pago?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
@@ -95,7 +95,7 @@
                     </p>
                 </div>
             </details>
-<details data-v8-faq-category="Soluciones" data-v8-faq-item="">
+<details data-v8-faq-category="Soluciones" data-v8-faq-item="" data-dv-resource-id="faq_0019" data-dv-resource-type="faq">
                 <summary data-dv-id="el_293" data-dv-section="contenido"><h3>¿Qué herramientas incluye SIGNED365?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
@@ -103,7 +103,7 @@
                     </p>
                 </div>
             </details>
-<details data-v8-faq-category="Soluciones" data-v8-faq-item="">
+<details data-v8-faq-category="Soluciones" data-v8-faq-item="" data-dv-resource-id="faq_0020" data-dv-resource-type="faq">
                 <summary data-dv-id="el_294" data-dv-section="contenido"><h3>¿Dónde encuentro guías de uso?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
@@ -111,7 +111,7 @@
                     </p>
                 </div>
             </details>
-<details data-v8-faq-category="Firma electrónica" data-v8-faq-item="">
+<details data-v8-faq-category="Firma electrónica" data-v8-faq-item="" data-dv-resource-id="faq_0021" data-dv-resource-type="faq">
                 <summary data-dv-id="el_295" data-dv-section="contenido"><h3>¿Cuáles son los requisitos para obtener mi firma electrónica?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>Nuestro equipo te acompaña en todo el proceso de obtención de tu firma electrónica de forma rápida y sencilla.<br>
@@ -128,7 +128,7 @@
                     <p>Requisitos: cédula, celular con SMS, cámara activa, comprobante de pago.</p>
                 </div>
             </details>
-<details data-v8-faq-category="Firma electrónica" data-v8-faq-item="">
+<details data-v8-faq-category="Firma electrónica" data-v8-faq-item="" data-dv-resource-id="faq_0022" data-dv-resource-type="faq">
                 <summary data-dv-id="el_296" data-dv-section="contenido"><h3>¿Qué documentos necesita un representante legal para solicitar su firma?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>Nuestro equipo te acompaña en todo el proceso de obtención de tu firma electrónica de forma rápida y sencilla.</p>
@@ -148,7 +148,7 @@
                     <p>Cualquier duda o inquietud no dudes en contáctanos: +593997367365</p>
                 </div>
             </details>
-<details data-v8-faq-category="Firma electrónica" data-v8-faq-item="">
+<details data-v8-faq-category="Firma electrónica" data-v8-faq-item="" data-dv-resource-id="faq_0023" data-dv-resource-type="faq">
                 <summary data-dv-id="el_297" data-dv-section="contenido"><h3>Requisito especial para mayores de 65 años</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
@@ -160,7 +160,7 @@
                     </p>
                 </div>
             </details>
-<details data-v8-faq-category="Firma electrónica" data-v8-faq-item="">
+<details data-v8-faq-category="Firma electrónica" data-v8-faq-item="" data-dv-resource-id="faq_0024" data-dv-resource-type="faq">
                 <summary data-dv-id="el_298" data-dv-section="contenido"><h3>¿Es la firma digital igual que la firma electrónica?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
@@ -168,7 +168,7 @@
                     </p>
                     </div>
             </details>
-<details data-v8-faq-category="Firma electrónica" data-v8-faq-item="">
+<details data-v8-faq-category="Firma electrónica" data-v8-faq-item="" data-dv-resource-id="faq_0025" data-dv-resource-type="faq">
                 <summary data-dv-id="el_299" data-dv-section="contenido"><h3>¿Puedo pedir a otra persona que firme mi documento?</h3></summary>
                 <div class="v8-wire-faq-answer">
                     <p>
