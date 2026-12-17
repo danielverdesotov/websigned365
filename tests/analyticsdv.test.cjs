@@ -11,7 +11,7 @@ function setup(enabled,extended=false,path='/',origin='https://signed365.com',fr
  vm.createContext(ctx);
  for(const f of ['analyticsdv-config.js','analyticsdv.js','cookies-config.js']){
  let code=fs.readFileSync(root+f,'utf8');
- if(f==='analyticsdv-config.js') code=code.replace('transportEnabled: false','transportEnabled: '+enabled).replace('extendedEnabled: false','extendedEnabled: '+extended).replace('extraViewsEnabled: false','extraViewsEnabled: '+extra);
+ if(f==='analyticsdv-config.js' && enabled!==null) code=code.replace(/transportEnabled: (?:true|false)/,'transportEnabled: '+enabled).replace(/extendedEnabled: (?:true|false)/,'extendedEnabled: '+extended).replace(/extraViewsEnabled: (?:true|false)/,'extraViewsEnabled: '+extra);
  if(f==='analyticsdv-config.js' && hugeKey) code=code.replace(/const key = '[^']+'/,'const key = '+JSON.stringify('a'.repeat(2050)));
  if(f==='analyticsdv-config.js' && labelOverride!==null) code=code.replace('"/": "inicio"','"/": '+JSON.stringify(labelOverride));
  vm.runInContext(code,ctx);
@@ -90,3 +90,6 @@ y.resourceEvent('invalid','tutorial_0003','compartir_recurso');assert.equal(y.ca
 y.resourceEvent('video',undefined,'intento_video');assert.equal(y.captured.length,4);
 y.consent(false);y.resourceEvent('tutorial','tutorial_0003','compartir_recurso');assert.equal(y.captured.length,4);
 console.log('OK: recurso común en intento, reproducción y compartir; par inválido y revocación.');
+
+// Verificar configuración entregada sin sustituir banderas.
+const actual=setup(null); actual.consent(false); assert.equal(actual.requests.length,0); actual.consent(true); const enabledActual=/transportEnabled: true/.test(fs.readFileSync(root+'analyticsdv-config.js','utf8')); assert.equal(actual.requests.length,enabledActual?1:0); if(enabledActual){assert.equal(actual.captured[0].page,'inicio'); actual.resourceEvent('tutorial','tutorial_0003','compartir_recurso'); assert.equal(actual.captured.at(-1).resource_id,'tutorial_0003'); const manual=setup(null,false,'/manualsig365/'); manual.consent(true); assert.equal(manual.captured[0].page,'manual-inicio');} actual.consent(false); assert.equal(actual.local.size,0); console.log('OK: configuración entregada sin sustitución de banderas.');

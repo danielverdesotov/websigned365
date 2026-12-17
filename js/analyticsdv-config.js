@@ -1,6 +1,6 @@
-/* AnalyticsDv V10-4.2 | Configuración pública. No contiene secretos.
-   Activar transporte solo tras autorización y validación del colector.
-   Contrato V3.2 confirmado documentalmente; activación independiente. */
+/* AnalyticsDv V10-4.5 | Configuración pública. No contiene secretos.
+   Transporte comercial autorizado; conservar consentimiento.
+   Contrato ampliado; reversión independiente. */
 (() => {
     'use strict';
     const key = 'c9bea742-58a1-4efa-affc-4e49f04c450b';
@@ -34,8 +34,8 @@
         "/pginter/terminos.html": "terminos",
         "/pginter/faq-emb.html": "faq-emb"
 }),
-        transportEnabled: false,
-        extendedEnabled: false,
-        extraViewsEnabled: false
+        transportEnabled: true,
+        extendedEnabled: true,
+        extraViewsEnabled: true
     });
 })();
