@@ -1,4 +1,4 @@
-/* AnalyticsDv V10-4.4 | Seguimiento independiente y consentimiento.
+/* AnalyticsDv V10-4.6 | Seguimiento independiente y consentimiento.
    Nunca transmite URL, texto de controles, formularios ni datos de contacto. */
 (() => {
     'use strict';
@@ -100,7 +100,11 @@
         if (!el) return;
         // La identidad del elemento solo se usa localmente para deduplicar.
         let label, extended = false, navigation = false;
-        if (el.matches('.resource-share button, .resource-whatsapp') || (el.matches('a[href]') && el.closest('.article-share'))) {
+        // Priorizar los controles de compartir sobre los destinos comerciales.
+        // Los contenedores se reconocen sin leer texto ni parámetros de URL.
+        if (el.matches('.resource-share button, .resource-whatsapp') ||
+            ((el.matches('a[href]') || el.matches('button')) &&
+                el.closest('.resource-share, .article-share, .v8-2-blog-share'))) {
             label = 'compartir_recurso'; extended = true;
         } else if (el.matches('.video-play-button')) {
             label = 'intento_video'; extended = true;

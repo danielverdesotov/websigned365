@@ -93,3 +93,14 @@ console.log('OK: recurso común en intento, reproducción y compartir; par invá
 
 // Verificar configuración entregada sin sustituir banderas.
 const actual=setup(null); actual.consent(false); assert.equal(actual.requests.length,0); actual.consent(true); const enabledActual=/transportEnabled: true/.test(fs.readFileSync(root+'analyticsdv-config.js','utf8')); assert.equal(actual.requests.length,enabledActual?1:0); if(enabledActual){assert.equal(actual.captured[0].page,'inicio'); actual.resourceEvent('tutorial','tutorial_0003','compartir_recurso'); assert.equal(actual.captured.at(-1).resource_id,'tutorial_0003'); const manual=setup(null,false,'/manualsig365/'); manual.consent(true); assert.equal(manual.captured[0].page,'manual-inicio');} actual.consent(false); assert.equal(actual.local.size,0); console.log('OK: configuración entregada sin sustitución de banderas.');
+
+// V10-4.6: regresión de los contenedores reales de compartir.
+for (const [page, ids] of [['como-firmar-un-pdf',['el_152','el_155']],['como-firmar-un-contrato-entre-varias-personas',['el_133','el_135']],['como-hacer-una-factura-electronica',['el_170','el_172']]]) {
+ const z=setup(true,true,'/pginter/'+page+'.html'); z.consent(true);
+ for(const id of ids){const el={href:'https://wa.me/?text=privado',dataset:{dvId:id,dvSection:'contenido'},matches:s=>s==='a[href]',closest:s=>s==='.resource-share, .article-share, .v8-2-blog-share'?{}:null};
+ z.hooks.click({isTrusted:true,target:{closest:()=>el}}); const e=z.captured.at(-1); assert.equal(e.action,'compartir_recurso');assert.equal(e.category,'recurso');assert.equal(e.element_id,id);assert(!JSON.stringify(e).includes('privado'));}
+ z.click('https://wa.me/123');assert.equal(z.captured.at(-1).action,'whatsapp');
+}
+for(const container of ['.resource-share','.article-share','.v8-2-blog-share']){
+ const z=setup(true,true);z.consent(true);const el={dataset:{dvId:'el_301',dvSection:'contenido'},matches:s=>s==='button',closest:s=>s.split(', ').includes(container)?{}:null};z.hooks.click({isTrusted:true,target:{closest:()=>el}});assert.equal(z.captured.at(-1).action,'compartir_recurso');}
+console.log('OK: seis controles WhatsApp de artículos, contacto comercial y botones de compartir/copiar.');
