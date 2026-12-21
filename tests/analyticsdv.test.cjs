@@ -1,11 +1,11 @@
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const root=__dirname+'/../js/';
-function setup(enabled,extended=false,path='/',origin='https://signed365.com',frame=false,extra=false,status=204,labelOverride=null, badId=null, hugeKey=false){
- const requests=[], captured=[], hooks={}, wh={}, local=new Map(), session=new Map();
+function setup(enabled,extended=false,path='/',origin='https://signed365.com',frame=false,extra=false,status=204,labelOverride=null, badId=null, hugeKey=false, options={}){
+ const requests=[], captured=[], hooks={}, wh={}, local=options.local || new Map(), session=options.session || new Map();
  const storage=m=>({getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)});
  const win={crypto,fetch:true,__signed365ClarityLoaded:true,clarity(){},addEventListener:(k,v)=>wh[k]=v};
  win.self=win;win.top=frame?{}:win;
- const ctx={window:win,crypto,URL,TextEncoder,location:{origin,pathname:path},innerWidth:1366,
+ const ctx={window:win,crypto,URL,URLSearchParams,Date:options.clock ? {now:()=>options.clock.now} : Date,TextEncoder,location:{origin,pathname:path,search:options.search || ""},innerWidth:1366,
  document:{addEventListener:(k,v)=>hooks[k]=v,removeEventListener:k=>delete hooks[k]},
  localStorage:storage(local),sessionStorage:storage(session),fetch:async(u,r)=>{requests.push(r);captured.push(JSON.parse(r.body));return {ok:status>=200&&status<300,status};}};
  vm.createContext(ctx);
@@ -104,3 +104,38 @@ for (const [page, ids] of [['como-firmar-un-pdf',['el_152','el_155']],['como-fir
 for(const container of ['.resource-share','.article-share','.v8-2-blog-share']){
  const z=setup(true,true);z.consent(true);const el={dataset:{dvId:'el_301',dvSection:'contenido'},matches:s=>s==='button',closest:s=>s.split(', ').includes(container)?{}:null};z.hooks.click({isTrusted:true,target:{closest:()=>el}});assert.equal(z.captured.at(-1).action,'compartir_recurso');}
 console.log('OK: seis controles WhatsApp de artículos, contacto comercial y botones de compartir/copiar.');
+
+// V10-4.7: atribución con reloj y almacenamiento compartidos entre documentos.
+const C='11111111-1111-1111-1111-111111111111', D='22222222-2222-2222-2222-222222222222';
+const R='33333333-3333-3333-3333-333333333333', S='44444444-4444-4444-4444-444444444444';
+const clock={now:1700000000000};
+let local=new Map(), session=new Map();
+function arrival(search='', path='/') {
+ return setup(null,false,path,'https://signed365.com',false,false,204,null,null,false,{search,clock,local,session});
+}
+function reset(){local=new Map();session=new Map();}
+function enter(search='',path='/'){const z=arrival(search,path);z.consent(true);return z;}
+let z=enter();assert.equal(z.captured[0].campaign_id,undefined);assert.equal(z.captured[0].external_ref,undefined);
+z=enter('?dv_campaign='+C);assert.equal(z.captured[0].campaign_id,C);
+z=enter('?dv_ref='+R);assert.equal(z.captured[0].campaign_id,undefined);assert.equal(z.captured[0].external_ref,R);
+const old=z.captured[0].session;
+z=enter('?dv_campaign='+C+'&dv_ref='+R+'&utm_source=PRIVATE&email=PRIVATE');
+assert.notEqual(z.captured[0].session,old);
+z.resourceEvent('tutorial','tutorial_0003','compartir_recurso');
+assert.equal(Object.keys(z.captured.at(-1)).length,17);
+assert.equal(z.captured.at(-1).campaign_id,C);assert.equal(z.captured.at(-1).external_ref,R);
+assert(!JSON.stringify(z.captured).includes('PRIVATE'));
+const sid=z.captured[0].session;
+clock.now+=600000;z=enter('','/pginter/recursos.html');assert.equal(z.captured[0].session,sid);
+assert.equal(z.captured[0].campaign_id,C);assert.equal(z.captured[0].external_ref,R);
+clock.now+=600000;z=enter('?dv_ref='+R+'&dv_campaign='+C);assert.equal(z.captured[0].session,sid);
+clock.now+=600000;z=enter('?dv_ref='+R+'&dv_campaign='+C);
+assert.equal(z.captured[0].external_ref,undefined);assert.equal(z.captured[0].campaign_id,C);
+clock.now+=1800000;z.click('https://wa.me/123');assert.equal(z.captured.at(-1).campaign_id,undefined);assert.notEqual(z.captured.at(-1).session,sid);
+reset();z=enter('?dv_campaign='+C+'&dv_ref='+R);let previous=z.captured[0].session;
+z=enter('?dv_campaign='+D);assert.notEqual(z.captured[0].session,previous);assert.equal(z.captured[0].external_ref,undefined);
+previous=z.captured[0].session;z=enter('?dv_ref='+S);assert.notEqual(z.captured[0].session,previous);assert.equal(z.captured[0].campaign_id,undefined);
+reset();z=enter('?dv_campaign=INVALID&dv_ref='+R.toUpperCase().replace('3','A'));assert.equal(z.captured[0].campaign_id,undefined);assert.equal(z.captured[0].external_ref,undefined);
+reset();z=arrival('?dv_campaign='+C+'&dv_ref='+R);z.consent(false);assert.equal(z.requests.length,0);assert.equal(session.size,0);z.consent(true);assert.equal(z.captured[0].external_ref,R);z.consent(false);assert.equal(session.size,0);
+reset();z=enter('?dv_campaign='+C+'&dv_campaign='+D);assert.equal(z.captured[0].campaign_id,undefined);
+console.log('OK: atribución, 17 campos, cambios de sesión, persistencia, caducidad independiente, privacidad y consentimiento.');
