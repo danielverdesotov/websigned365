@@ -7,6 +7,7 @@
     const endpoint = 'https://pdtfbfrcyvgalpwxfdck.supabase.co/functions/v1/dv-collect';
     const pages = {
         "/": "inicio",
+        "/404.html": "error-404",
         "/index.html": "inicio",
         "/pginter/facturacion-electronica.html": "facturacion-electronica",
         "/pginter/firma-de-documentos.html": "firma-de-documentos",

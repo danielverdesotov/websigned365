@@ -139,3 +139,5 @@ reset();z=enter('?dv_campaign=INVALID&dv_ref='+R.toUpperCase().replace('3','A'))
 reset();z=arrival('?dv_campaign='+C+'&dv_ref='+R);z.consent(false);assert.equal(z.requests.length,0);assert.equal(session.size,0);z.consent(true);assert.equal(z.captured[0].external_ref,R);z.consent(false);assert.equal(session.size,0);
 reset();z=enter('?dv_campaign='+C+'&dv_campaign='+D);assert.equal(z.captured[0].campaign_id,undefined);
 console.log('OK: atribución, 17 campos, cambios de sesión, persistencia, caducidad independiente, privacidad y consentimiento.');
+
+const err=setup(null,false,'/404.html');err.consent(false);assert.equal(err.captured.length,0);err.consent(true);assert.equal(err.captured[0].page,'error-404');err.click('https://signed365.com/');assert.equal(err.captured.at(-1).action,'abrir_pagina');err.consent(false);assert.equal(err.session.size,0);console.log('OK: 404, consentimiento, navegacion y revocacion.');
