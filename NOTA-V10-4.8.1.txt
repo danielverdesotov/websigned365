@@ -1,6 +1,0 @@
-V10-4.8.1 — Corrección de rutas de 404.html.
-Publicar en la raíz del sitio, conservando css/ y js/. No renombrar a .htm.
-Rutas relativas para prueba local y publicación en raíz. No modificar .htaccess.
-CSS SHA-256: b6dd3d3040113bed7ea44b9c7c0fbe98384910cec8347088198e9deee7c03743
-JS SHA-256: 78754ef66f4ed09ef35d2befc4bff6671d2f580a76ce96e5e8312436d0ad0375
-La versión visual no activa AnalyticsDv en 404. Usar el complemento corregido solo tras aprobación del catálogo.

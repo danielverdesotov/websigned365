@@ -1,4 +1,0 @@
-codigo,tipo,nombre,pagina,seccion,accion
-el_323,control,404 - Logotipo inicio,error-404,cabecera,abrir_pagina
-el_324,control,404 - Volver al inicio,error-404,hero,abrir_pagina
-el_325,control,404 - Centro de ayuda,error-404,hero,abrir_pagina
