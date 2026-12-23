@@ -1,0 +1,42 @@
+/* SIGNED365 Evolution | Página 404, estilos independientes. */
+:root { color-scheme: light; --bg:#fff; --ink:#004470; --muted:#42566a; --surface:#f1f7fb; --map:url('../assets/img/fondo-mapaB.png'); }
+:root.dark { color-scheme:dark; --bg:#081b2b; --ink:#e8f5ff; --muted:#c3d5e5; --surface:#102b40; --map:url('../assets/img/fondo-mapaN.png'); }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'Open Sans',Arial,sans-serif; }
+.error-header { display:flex; align-items:center; justify-content:space-between; padding:18px 6%; background:var(--bg); }
+.error-header img { width:150px; height:auto; }
+.logo-dark,.dark .logo-light { display:none; }
+.dark .logo-dark { display:block; }
+.theme-button { border:1px solid currentColor; border-radius:50%; width:44px; height:44px; background:transparent; color:var(--ink); cursor:pointer; font-size:22px; }
+.error-hero { min-height:75vh; display:grid; align-items:center; background-image:var(--map); background-position:center; background-size:cover; }
+.error-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:3rem; max-width:1200px; margin:auto; padding:64px 24px; width:100%; }
+.error-copy { background:var(--bg); padding:24px; border-radius:20px; }
+.eyebrow-404 { font-weight:700; letter-spacing:.12em; font-size:.8rem; }
+h1 { font-family:Montserrat,Arial,sans-serif; font-size:clamp(2rem,4vw,3.8rem); line-height:1.12; margin:18px 0; }
+.error-copy p { color:var(--muted); line-height:1.7; }
+.error-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+.error-link { display:inline-block; padding:13px 20px; border-radius:8px; background:#006ba8; color:white; font-weight:700; text-decoration:none; }
+.error-link.secondary { background:var(--bg); color:var(--ink); border:1px solid currentColor; }
+.error-art { text-align:center; background:var(--surface); border-radius:32px; padding:36px 12px; }
+.error-number { font-family:Montserrat,Arial,sans-serif; font-weight:800; font-size:clamp(6rem,16vw,13rem); line-height:1; letter-spacing:-.08em; color:var(--ink); }
+.error-art svg { width:90px; height:90px; color:var(--ink); }
+.error-footer { padding:24px; text-align:center; color:var(--muted); font-size:.85rem; }
+a:focus-visible,button:focus-visible { outline:3px solid #0074b9; outline-offset:4px; }
+@media(max-width:767px) { .error-grid { grid-template-columns:1fr; gap:20px; padding:28px 16px; } .error-art { grid-row:1; padding:20px; } .error-art svg { width:54px;height:54px; } .error-copy { padding:16px; } }
+
+/* Hero de ancho completo, con altura adaptable al dispositivo. */
+body { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+main { flex:1; display:flex; }
+.error-hero { width:100%; min-height:100%; }
+.error-grid { padding-block:clamp(32px,7vw,100px); }
+.error-art { background:transparent; }
+.error-link:hover { color:white; background:#004470; }
+.error-link.secondary:hover { color:var(--ink); background:var(--surface); }
+.error-header img { max-width:40vw; }
+@media(max-width:480px) { .error-actions { flex-direction:column; } .error-link { text-align:center; } }
+
+/* Reserva de espacio incluso durante la carga. */
+.error-header a { display:inline-flex; align-items:center; }
+.error-art svg { max-width:100%; }
+
+.error-hero { background-color:var(--surface); background-image:var(--map),linear-gradient(135deg,var(--bg),var(--surface)); }
