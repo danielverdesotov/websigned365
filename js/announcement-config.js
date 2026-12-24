@@ -14,7 +14,7 @@ window.SIGNED365_ANNOUNCEMENT_CONFIG = {
        Cambiar únicamente mode; conservar los demás bloques.
     */
     enabled: true, /* Prender/Apagar ANUNCIO */
-    mode: 'image',
+    mode: 'local-cover',
 
     /* 01.1. Publicación (hora Ecuador continental, UTC-05:00).
        permanent: inmediata hasta deshabilitar.
@@ -23,20 +23,20 @@ window.SIGNED365_ANNOUNCEMENT_CONFIG = {
     */
     publication: {
         mode: 'scheduled',
-        start: '2026-12-11T17:45:00',
-        end: '2026-12-14T00:00:00'
+        start: '2026-12-24T11:30:00',
+        end: '2026-12-26T00:00:00'
     },
 
     /* 02. TEXTOS */
     title: 'Información importante',
     kicker: 'SIGNED365 TE INFORMA',
-    note: '.:: Ir al registro directo ::.',
-    playLabel: 'Ir al Streaming',
+    note: '.:: Feliz Navidad::.',
+    playLabel: 'RECIBE TU REGALO AQUÍ',
     /* Enlace de la nota inferior; usar '' para mostrar solo texto. */
-    noteUrl: 'https://app.signed365.com/registro',
+    noteUrl: 'https://www.instagram.com/signed365/',
 
     /* 03. IMAGEN | Ruta relativa a la raíz del sitio */
-    image: 'assets/popup/anuncio-sri.jpeg',
+    image: 'assets/popup/navidad-sig365.png',
     imageAlt: 'Anuncio importante de SIGNED365',
 
     /* 04. YOUTUBE | Copiar solo el atributo src del iframe.
@@ -53,9 +53,9 @@ window.SIGNED365_ANNOUNCEMENT_CONFIG = {
        Subir el archivo antes de seleccionar local o local-cover.
     */
     localVideo: {
-        src: 'assets/vid/anuncio.mp4',
+        src: 'assets/vid/vid_popup/navidad-signed365.mp4',
         type: 'video/mp4',
-        loop: false,
+        loop: true,
         muted: false
     },
 
